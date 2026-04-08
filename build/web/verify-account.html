@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Outfique — Verify Your Account</title>
+        <link rel="stylesheet" href="assets/Font End/css/verify-account.css"/>
+          <link rel="stylesheet" href="assets/Font End/css/error-notification.css" />
+  <link rel="stylesheet" href="assets/Font End/css/success-notification.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+    </head>
+    <body>
+
+        <div class="oq-wrap">
+
+            <!-- Left: Fashion Image -->
+            <div class="oq-img">
+                <div class="oq-img-bg"></div>
+                <div class="oq-img-overlay"></div>
+                <div class="oq-img-content">
+                    <div class="oq-brand-logo">Outfique</div>
+                    <div class="oq-brand-tagline">Dress with intention</div>
+                    <div class="oq-divider-line"></div>
+                    <div class="oq-img-quote">
+                        "Style is a way to say who you are<br>without speaking."
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Form -->
+            <div class="oq-form-side">
+                <div class="oq-card">
+
+                    <div class="oq-lock-icon">
+                        <svg viewBox="0 0 24 24">
+                        <rect x="3" y="11" width="18" height="11" rx="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+
+                    <h1 class="oq-heading">Verify Your Account</h1>
+                    <p class="oq-sub">
+                        Enter the verification code sent to<br>
+                        <span id="oq-email-display">jo***@email.com</span>
+                    </p>
+
+                    <div class="oq-inputs" id="oq-inputs">
+                        <input class="oq-digit" type="number" id="d0" min="0" max="9" autocomplete="off">
+                        <input class="oq-digit" type="number" id="d1" min="0" max="9" autocomplete="off">
+                        <input class="oq-digit" type="number" id="d2" min="0" max="9" autocomplete="off">
+                        <input class="oq-digit" type="number" id="d3" min="0" max="9" autocomplete="off">
+                        <input class="oq-digit" type="number" id="d4" min="0" max="9" autocomplete="off">
+                        <input class="oq-digit" type="number" id="d5" min="0" max="9" autocomplete="off">
+                    </div>
+
+                    <div class="oq-status-msg" id="oq-status"></div>
+
+                    <button class="oq-verify-btn" id="oq-verify-btn" onclick="verifyCode()">Verify</button>
+
+                    <div class="oq-resend-row">
+                        <span class="oq-timer" id="oq-timer-wrap">
+                            Resend code in <strong id="oq-countdown">30</strong>s
+                        </span>
+                        <button class="oq-resend-btn" id="oq-resend-btn" style="display:none" onclick="resendCode()">
+                            Resend code
+                        </button>
+                    </div>
+
+                    <div class="oq-sep">
+                        <div class="oq-sep-line"></div>
+                        <div class="oq-sep-txt">or</div>
+                        <div class="oq-sep-line"></div>
+                    </div>
+
+                    <a class="oq-back" onclick="history.back()">← Back to Sign Up</a>
+
+                </div>
+            </div>
+        </div>
+        <script src="assets/Font End/js/verify-account.js"></script>
+        <script src="assets/Back End/verify-account.js"></script>
+
+
+    </body>
+</html>
