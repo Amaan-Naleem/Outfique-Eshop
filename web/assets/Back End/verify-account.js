@@ -37,7 +37,12 @@ async function verifyCode() {
           window.location = "index.html";
         } else {
               showPremiumError(json.message);
-        }
+              if (json === "Verification Successsfull  !") {
+                window.location = "signIn.html";
+            }else{
+                showPremiumError(json.message);
+            }
+        };
     } else {
         showPremiumError("Verification Failed!");
     }
