@@ -1,5 +1,5 @@
 async function signUp() {
-    const fullName = document.getElementById("name").value;
+    const fullName = document.getElementById("fullname").value;
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
 
