@@ -1,41 +1,40 @@
 async function SignIn() {
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+   const email = document.getElementById("email").value;
+   const password = document.getElementById("password").value;
 
 
-    const signIn = {
-        email: email,
-        password: password
-    };
+   const signIn = {
+       email: email,
+     password: password
+   };
 
-    const signInJson = JSON.stringify(signIn);
+   const signInJson = JSON.stringify(signIn);
 
 
-    const response = await fetch(
+   const response = await fetch(
             "SignIn",
-            {
-                body: signInJson,
-                method: "POST",
-                header: {
-                    "Content-Type": "application/json"
-                }
-            }
-    );
-    if (response.ok) {
-        const json = await response.json();
+           {
+               body: signInJson,
+               method: "POST",
+              header: {
+                   "Content-Type": "application/json"
+               }
+           }
+   );
+   if (response.ok) {
+       const json = await response.json();
         if (json.status) {
             if (json.message === "1") {
-                window.location = "verify-account.html";
-            } else {
+             window.location = "verify-account.html";
+           } else {
                 window.location = "index.html";
-            }
-        } else {
-            showPremiumError(json.message);
-        }
+          }
+       } else {
+           showPremiumError(json.message);
+       }
     } else {
-        showPremiumError("Sign in failed Please Try Again Later !");
-    }
-}
+       showPremiumError("Sign in failed Please Try Again Later !");
+  }}
 
 
 
