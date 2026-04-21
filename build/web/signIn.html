@@ -188,7 +188,54 @@
     </main>
 
   </div>
+<!--<div id="loadingScreen" class="loading-screen hidden">
+  <div class="loader-box">
+    <div class="glass-spinner"></div>
+    <p>Signing you in...</p>
+  </div>
+</div>-->
 
+<!--loading screen-->
+<div id="loadingScreen" class="loading-screen hidden">
+ 
+  <!-- Background particle sparks (CSS-only, pure decorative) -->
+  <div class="loader-sparks" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+ 
+  <!-- Main card -->
+  <div class="loader-box" role="status" aria-live="polite" aria-label="Loading, please wait">
+ 
+    <!-- Glass card with rotating border spinner -->
+    <div class="loader-glass-card">
+      <div class="glass-spinner" aria-hidden="true">
+        <div class="ring ring-outer"></div>
+        <div class="ring ring-mid"></div>
+        <div class="ring ring-inner"></div>
+        <div class="center-dot"></div>
+      </div>
+    </div>
+ 
+    <!-- Status label (text cycles via JS) -->
+    <p class="loader-label">Signing you in</p>
+ 
+    <!-- Bouncing dots -->
+    <div class="loader-dots" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+ 
+    <!-- Progress sweep bar -->
+    <div class="loader-progress-track" aria-hidden="true">
+      <div class="loader-progress-fill"></div>
+    </div>
+ 
+  </div>
+</div>
+
+<!--loading scrennn-->
     <script src="assets/Font End/js/signin.js"></script>
     <script src="assets/Back End/signIn.js"></script>
     <script src="assets/Back End/authenticate sign In page.js"></script>

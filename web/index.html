@@ -1,15 +1,296 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Outfique — Premium Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/Font End/css/index.css"/>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">OUTFIQUE</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closePanel()"></div>
+
+<!-- SIDE PANEL -->
+<div class="side-panel" id="sidePanel">
+  <button class="panel-close" onclick="closePanel()">✕</button>
+  <div class="panel-avatar">G</div>
+  <div class="panel-name">Guest User</div>
+  <div class="panel-email">guest@outfique.com</div>
+  <div class="panel-divider"></div>
+ <a href="my-profile.html" class="panel-item">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+        <span>My Profile</span>
+      </a>
+
+      <a href="orders.html" class="panel-item">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"
+          />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+        <span>Orders</span>
+      </a>
+
+      <a href="settings.html" class="panel-item">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+          />
+        </svg>
+        <span>Settings</span>
+      </a>
+
+      <a href="wishlist.html" class="panel-item">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        >
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+          />
+        </svg>
+        <span>Wishlist</span>
+      </a>
+
+      <div class="panel-divider"></div>
+
+      <button
+        class="panel-signout"
+        onclick="showToast('Signed out successfully')"
+      >
+        Sign Out
+      </button>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">OUT<span>F</span>IQUE</a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#categories">Categories</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-icon" onclick="showToast('Cart is empty')" style="position:relative">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="nav-icon" onclick="openPanel()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    </button>
+    <a href="admin.html" class="admin-btn">Admin</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">New Collection 2025</div>
+    <h1 class="hero-title">Dress with<br><em>Intention</em></h1>
+    <p class="hero-sub">Curated fashion that speaks before you do. Discover pieces crafted for those who live deliberately.</p>
+    <div class="hero-cta">
+      <a href="#shop" class="btn-primary">Shop Now</a>
+      <a href="#categories" class="btn-secondary">Explore</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <video class="hero-video" autoplay muted loop playsinline
+      poster="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-in-a-blue-cocktail-dress-walking-through-a-garden-12538-large.mp4" type="video/mp4"/>
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-models-in-fashion-show-12539-large.mp4" type="video/mp4"/>
+    </video>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item">New Arrivals <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Free Shipping Over $120 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Exclusive Drops Weekly <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Summer Collection 2025 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sustainable Fashion <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Limited Edition Pieces <span class="marquee-dot"></span></span>
+    <span class="marquee-item">New Arrivals <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Free Shipping Over $120 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Exclusive Drops Weekly <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Summer Collection 2025 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Sustainable Fashion <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Limited Edition Pieces <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num" data-target="12800" id="stat1">0</span>
+    <div class="stat-label">Happy Clients</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num" id="liveProductCount">0</span>
+    <div class="stat-label">Products Live</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num" data-target="48" id="stat3">0</span>
+    <div class="stat-label">Collections</div>
+  </div>
+  <div class="stat">
+    <span class="stat-num" data-target="96" id="stat4">0</span>
+    <div class="stat-label">Countries Shipped</div>
+  </div>
+</div>
+
+<!-- LIVE COUNT BAR -->
+<div class="live-count">
+  <div class="live-dot"></div>
+  <span class="live-text">Live products in store:</span>
+  <span class="live-num" id="liveCountDisplay">—</span>
+  <span class="live-text">& growing</span>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="section-header">
+    <span class="section-eyebrow">Browse</span>
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card tall">
+      <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Women"/>
+      <div class="cat-overlay">
+        <div class="cat-tag">Bestseller</div>
+        <div class="cat-title">Women</div>
+        <div class="cat-arrow">Explore ⟶</div>
+      </div>
+      <div class="cat-glow"></div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Men"/>
+      <div class="cat-overlay">
+        <div class="cat-tag">New In</div>
+        <div class="cat-title">Men</div>
+        <div class="cat-arrow">Explore ⟶</div>
+      </div>
+      <div class="cat-glow"></div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Accessories"/>
+      <div class="cat-overlay">
+        <div class="cat-tag">Premium</div>
+        <div class="cat-title">Accessories</div>
+        <div class="cat-arrow">Explore ⟶</div>
+      </div>
+      <div class="cat-glow"></div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Footwear"/>
+      <div class="cat-overlay">
+        <div class="cat-tag">Limited</div>
+        <div class="cat-title">Footwear</div>
+        <div class="cat-arrow">Explore ⟶</div>
+      </div>
+      <div class="cat-glow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="shop">
+  <div class="section-header">
+    <span class="section-eyebrow">Featured</span>
+    <h2 class="section-title">This Season's <em>Picks</em></h2>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h2>Join the <em style="font-style:italic;color:var(--gold)">Inner Circle</em></h2>
+  <p>Be first to know about exclusive drops, private sales and editorial content.</p>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="Your email address"/>
+    <button class="newsletter-btn" onclick="showToast('Thank you for subscribing!')">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <span class="logo">OUTFIQUE</span>
+    <p>Premium fashion curated for those who appreciate quality, craft, and timeless style.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Press</a></li>
+      <li><a href="#">Sustainability</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Support</h4>
+    <ul>
+      <li><a href="#">Shipping</a></li>
+      <li><a href="#">Returns</a></li>
+      <li><a href="#">Size Guide</a></li>
+      <li><a href="#">FAQ</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Legal</h4>
+    <ul>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Cookies</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2025 Outfique. All rights reserved.</p>
+  <p>Designed with intention.</p>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="assets/Font End/js/index.js"></script>
+<script src="assets/Back End/sign-out.js"></script>
+
+</body>
 </html>

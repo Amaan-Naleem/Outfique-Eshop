@@ -1,4 +1,6 @@
 async function signUp() {
+       document.getElementById("loadingScreen").classList.remove("hidden");
+       
     const fullName = document.getElementById("fullname").value;
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
@@ -22,6 +24,7 @@ async function signUp() {
                 }
             }
     );
+    document.getElementById("loadingScreen").classList.add("hidden");
     if (resposne.ok) {
         const json = await resposne.json();
         if (json.status) {
@@ -185,3 +188,191 @@ function hideNotifySuccess() {
         }, 600);
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//load screeeen  
+function showLoading() {
+  const screen = document.getElementById("loadingScreen");
+  if (!screen) return;
+ 
+  screen.classList.remove("hidden");
+  screen.style.animation = "screenFadeIn 0.3s ease forwards";
+ 
+  startStatusCycle();
+}
+ 
+function hideLoading() {
+  const screen = document.getElementById("loadingScreen");
+  if (!screen) return;
+ 
+  stopStatusCycle();
+ 
+  screen.style.animation = "screenFadeOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards";
+  setTimeout(() => screen.classList.add("hidden"), 460);
+}
+ 
+/* ── Status text cycling ──────────────────────────────────────────── */
+const STATUS_MESSAGES = [
+  "Creating your account",
+  "Setting things up",
+  "Almost ready",
+  "Securing your data",
+];
+let statusTimer = null;
+let statusIndex = 0;
+ 
+function startStatusCycle() {
+  const label = document.querySelector(".loader-label");
+  if (!label) return;
+ 
+  statusIndex = 0;
+  label.textContent = STATUS_MESSAGES[0];
+ 
+  statusTimer = setInterval(() => {
+    statusIndex = (statusIndex + 1) % STATUS_MESSAGES.length;
+    label.style.opacity = "0";
+    label.style.transform = "translateY(4px)";
+    label.style.transition = "opacity 0.25s, transform 0.25s";
+ 
+    setTimeout(() => {
+      label.textContent = STATUS_MESSAGES[statusIndex];
+      label.style.opacity = "1";
+      label.style.transform = "translateY(0)";
+    }, 260);
+  }, 1800);
+}
+ 
+function stopStatusCycle() {
+  clearInterval(statusTimer);
+  statusTimer = null;
+}
+ 
+/* ── Error Toast ──────────────────────────────────────────────────── */
+function showPremiumError(message) {
+  document.querySelectorAll(".premium-toast").forEach((t) => t.remove());
+ 
+  const toast = document.createElement("div");
+  toast.className = "premium-toast";
+  toast.innerHTML = `
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span>${message}</span>
+  `;
+ 
+  Object.assign(toast.style, {
+    position: "fixed",
+    bottom: "32px",
+    left: "50%",
+    transform: "translateX(-50%) translateY(20px)",
+    background: "rgba(20, 10, 10, 0.88)",
+    border: "1px solid rgba(239, 68, 68, 0.45)",
+    backdropFilter: "blur(12px)",
+    color: "rgba(255,255,255,0.92)",
+    padding: "13px 20px",
+    borderRadius: "14px",
+    fontFamily: "'Syne', sans-serif",
+    fontSize: "13.5px",
+    fontWeight: "500",
+    display: "flex",
+    alignItems: "center",
+    gap: "10px",
+    zIndex: "10000",
+    boxShadow: "0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(239,68,68,0.15) inset",
+    opacity: "0",
+    transition: "opacity 0.3s ease, transform 0.3s cubic-bezier(0.16,1,0.3,1)",
+    maxWidth: "90vw",
+    pointerEvents: "none",
+  });
+ 
+  toast.querySelector("svg").style.color = "#f87171";
+  toast.querySelector("svg").style.flexShrink = "0";
+ 
+  document.body.appendChild(toast);
+ 
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      toast.style.opacity = "1";
+      toast.style.transform = "translateX(-50%) translateY(0)";
+    });
+  });
+ 
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateX(-50%) translateY(12px)";
+    setTimeout(() => toast.remove(), 350);
+  }, 4000);
+}
+ 
+/* ── SignUp ───────────────────────────────────────────────────────── */
+async function SignUp() {
+  const emailEl    = document.getElementById("email");
+  const passwordEl = document.getElementById("password");
+ 
+  if (!emailEl || !passwordEl) {
+    showPremiumError("Form fields not found.");
+    return;
+  }
+ 
+  const email    = emailEl.value.trim();
+  const password = passwordEl.value;
+ 
+  if (!email || !password) {
+    showPremiumError("Please fill in all fields.");
+    return;
+  }
+ 
+  showLoading();
+ 
+  try {
+    const response = await fetch("SignUp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    });
+ 
+    hideLoading();
+ 
+    if (response.ok) {
+      const json = await response.json();
+ 
+      if (json.status) {
+        setTimeout(() => {
+          window.location.href =
+            json.message === "1" ? "verify-account.html" : "index.html";
+        }, 480);
+      } else {
+        showPremiumError(json.message || "Sign up failed. Please try again.");
+      }
+    } else {
+      showPremiumError("Sign up failed. Please try again later.");
+    }
+  } catch (err) {
+    hideLoading();
+    showPremiumError("Network error. Please check your connection.");
+    console.error("[SignUp]", err);
+  }
+}
+ 
+/* ── Bind Enter key on last field ─────────────────────────────────── */
+document.addEventListener("DOMContentLoaded", () => {
+  const pw = document.getElementById("password");
+  if (pw) pw.addEventListener("keydown", (e) => e.key === "Enter" && SignUp());
+});
+
+
+//load screeeeen 
