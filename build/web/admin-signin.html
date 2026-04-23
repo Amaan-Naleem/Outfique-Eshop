@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outfique — Admin Access</title>
+
+  <!-- Fonts: Editorial luxury pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Italiana&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="assets/Font End/css/admin-signin.css" />
+  <link rel="stylesheet" href="assets/Font End/css/notify.css" />
+  <link rel="stylesheet" href="assets/Font End/css/loading screen.css" />
+
+
+</head>
+<body>
+  <!-- Ambient cursor glow (follows mouse) -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <main class="stage">
+    <!-- ============ LEFT : FASHION VISUAL ============ -->
+    <section class="visual" aria-hidden="true">
+      <div class="visual__image"></div>
+      <div class="visual__vignette"></div>
+      <div class="visual__grain"></div>
+
+      <!-- Decorative gold lines -->
+      <span class="gold-line gold-line--top"></span>
+      <span class="gold-line gold-line--bottom"></span>
+
+      <!-- Brand -->
+      <header class="brand">
+        <span class="brand__mark">O</span>
+        <span class="brand__name">OUTFIQUE</span>
+      </header>
+
+      <!-- Editorial copy -->
+      <div class="editorial">
+        <span class="editorial__eyebrow">— Maison No. 07</span>
+        <h1 class="editorial__title">
+          Where <em>quiet&nbsp;luxury</em><br />
+          meets modern tailoring.
+        </h1>
+        <p class="editorial__caption">
+          The administrative atelier of Outfique — a space reserved for curators of craft.
+        </p>
+      </div>
+
+      <footer class="visual__footer">
+        <span>© 2026 OUTFIQUE</span>
+        <span>PARIS · MILANO · TOKYO</span>
+      </footer>
+    </section>
+
+    <!-- ============ RIGHT : ADMIN FORM ============ -->
+    <section class="panel">
+      <div class="panel__halo"></div>
+
+      <div class="card" id="card">
+        <!-- Badge -->
+        <div class="badge">
+          <span class="badge__dot"></span>
+          <span class="badge__text">ADMIN PORTAL</span>
+        </div>
+
+        <!-- Heading -->
+        <h2 class="card__title">Admin Access</h2>
+        <p class="card__subtitle">Secure dashboard login</p>
+
+        <!-- Form (UI only) -->
+        <form class="form" autocomplete="off" onsubmit="event.preventDefault()">
+          <!-- Email -->
+          <div class="field">
+            <span class="field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </span>
+            <input
+              type="email"
+              id="email"
+              class="field__input"
+              placeholder=" "
+              required
+            />
+            <label for="email" class="field__label">Admin Email</label>
+            <span class="field__underline"></span>
+          </div>
+
+          <!-- Password -->
+          <div class="field">
+            <span class="field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 1 1 8 0v3" />
+              </svg>
+            </span>
+            <input
+              type="password"
+              id="password"
+              class="field__input"
+              placeholder=" "
+              required
+            />
+            <label for="password" class="field__label">Password</label>
+
+            <button
+              type="button"
+              class="field__toggle"
+              id="togglePwd"
+              aria-label="Show password"
+            >
+              <svg class="icon icon--eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg class="icon icon--eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a18.5 18.5 0 0 1 4.22-5.06M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 7 11 7a18.48 18.48 0 0 1-2.16 3.19M14.12 14.12a3 3 0 0 1-4.24-4.24" />
+                <line x1="1" y1="1" x2="23" y2="23" />
+              </svg>
+            </button>
+            <span class="field__underline"></span>
+          </div>
+
+          <!-- Row: remember + forgot -->
+          <div class="form__row">
+            <label class="remember">
+              <input type="checkbox" />
+              <span class="remember__box"></span>
+              <span class="remember__text">Keep me signed in</span>
+            </label>
+            <a href="#" class="forgot">Forgot password?</a>
+          </div>
+
+          <!-- Sign In Button -->
+          <button type="submit" class="signin" id="signInBtn" onclick="adminSignin();">
+            <span class="signin__label">Sign In</span>
+            <span class="signin__arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 12h14" />
+                <path d="M13 5l7 7-7 7" />
+              </svg>
+            </span>
+            <span class="signin__shine"></span>
+          </button>
+
+          <!-- Footer note -->
+          <p class="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="14" height="14">
+              <rect x="4" y="10" width="16" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 1 1 8 0v3" />
+            </svg>
+            Encrypted · SSL secured · Internal use only
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  
+  
+  
+  
+  <!--ofq admin auth loader-->
+<div id="ofqVault" class="ofq-vault is-sealed">
+
+  <div class="ofq-column" role="status" aria-live="polite" aria-label="Authenticating admin access">
+
+    <!-- Brand pill -->
+    <div class="ofq-brand">
+      <span class="ofq-brand__dot"></span>
+      <span>Outfique · Admin</span>
+    </div>
+
+    <!-- Console (glass card with shield) -->
+    <div class="ofq-console" id="ofqConsole">
+      <div class="ofq-shield">
+
+        <!-- Outer rotating ring -->
+        <svg class="ofq-shield__ring" viewBox="0 0 76 76" aria-hidden="true">
+          <circle cx="38" cy="38" r="34"
+            stroke="rgba(186,230,253,0.9)" stroke-width="1.8"
+            stroke-dasharray="50 220" />
+        </svg>
+
+        <!-- Inner reverse ring -->
+        <svg class="ofq-shield__ring ofq-shield__ring--rev" viewBox="0 0 76 76" aria-hidden="true">
+          <circle cx="38" cy="38" r="27"
+            stroke="rgba(56,189,248,0.85)" stroke-width="1.6"
+            stroke-dasharray="35 160" />
+        </svg>
+
+        <!-- Shield crest -->
+        <div class="ofq-shield__crest">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="ofqShieldFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(56, 189, 248, 0.35)"/>
+                <stop offset="100%" stop-color="rgba(99, 102, 241, 0.35)"/>
+              </linearGradient>
+              <linearGradient id="ofqShieldFillOk" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(52, 211, 153, 0.45)"/>
+                <stop offset="100%" stop-color="rgba(16, 185, 129, 0.45)"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Shield body -->
+            <path class="ofq-shield__body"
+                  d="M24 4 L42 10 V24 C42 34 34 42 24 44 C14 42 6 34 6 24 V10 Z"
+                  stroke-linejoin="round"/>
+
+            <!-- Padlock icon -->
+            <g class="ofq-shield__lock">
+              <rect x="17" y="22" width="14" height="11" rx="2"/>
+              <path d="M19 22 V18 a5 5 0 0 1 10 0 V22"
+                    fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="2"
+                    stroke-linecap="round"/>
+              <circle cx="24" cy="27" r="1.6" fill="rgba(15, 23, 42, 0.9)"/>
+            </g>
+
+            <!-- Granted tick -->
+            <g class="ofq-shield__tick">
+              <path d="M16 24.5 l6 6 L33 19"/>
+            </g>
+          </svg>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Status label -->
+    <p class="ofq-status">Verifying credentials</p>
+
+    <!-- Step dots -->
+    <div class="ofq-steps" aria-hidden="true">
+      <span class="ofq-steps__dot"></span>
+      <span class="ofq-steps__dot"></span>
+      <span class="ofq-steps__dot"></span>
+      <span class="ofq-steps__dot"></span>
+    </div>
+
+    <!-- Progress meter -->
+    <div class="ofq-meter" aria-hidden="true">
+      <div class="ofq-meter__fill"></div>
+    </div>
+
+    <!-- Footer text -->
+    <p class="ofq-foot">Secure authentication · 256-bit</p>
+
+  </div>
+</div>
+<!--ofq admin auth loader-->
+  <script src="assets/Font End/js/admin-signin.js"></script>
+  <script src="assets/Back End/admin-signin.js"></script>
+</body>
+</html>

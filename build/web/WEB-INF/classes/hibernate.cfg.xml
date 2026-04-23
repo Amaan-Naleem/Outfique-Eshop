@@ -11,7 +11,8 @@
         
         
        
-       <mapping class="hibernate.User"/>
+        <mapping class="hibernate.User"/>
+        <mapping class="hibernate.Admin" />
       
 
     </session-factory>

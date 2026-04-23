@@ -1,660 +1,561 @@
-/* ============================================================
-   OUTFIQUE — Profile Page JavaScript
-   Real-time data · Animations · Interactions
-   ============================================================ */
+/* ═══════════════════════════════════════════════════════════════
+   OUTFIQUE — My Profile JavaScript
+   UI Animations Only · No backend · No validation
+═══════════════════════════════════════════════════════════════ */
 
 'use strict';
 
-// ── CONFIG & STATE ──────────────────────────────────────────
+// ──────────────────────────────────────────────
+// 1. PAGE LOAD — Orchestrated reveal
+// ──────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  initPageLoad();
+  initScrollAnimations();
+  initNavbar();
+  initSidebarNav();
+  initAvatarUpload();
+  initFormInteractions();
 
-const CONFIG = {
-  LOAD_DELAY:      600,   // ms to simulate network fetch
-  SAVE_DELAY:      800,
-  TOAST_DURATION:  2800,
-  PROFILE_FIELDS:  ['name','email','phone','address'],
-};
+  initPasswordToggles();
+  initInfoRowEdits();
+  initWishlistInteractions();
+  initProfileCardParallax();
+  initTheme();
+});
 
-let STATE = {
-  user:      null,
-  orders:    [],
-  wishlist:  [],
-  activity:  [],
-  prefs:     {},
-  editing:   false,
-  orderFilter: 'all',
-};
+function initPageLoad() {
+  // Stagger reveal the main content
+  const mainSection = document.querySelector('.profile-main');
+  if (mainSection) {
+    mainSection.style.opacity = '0';
+    mainSection.style.transform = 'translateY(40px)';
+    mainSection.style.transition = 'opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1)';
 
-// ── MOCK API ──────────────────────────────────────────────
-// Replace these functions with real API/fetch calls to your backend.
-
-function apiFetchUser() {
-  return new Promise(resolve => {
     setTimeout(() => {
-      resolve({
-        id:        'USR-8821',
-        name:      'Isabelle Laurent',
-        email:     'isabelle@outfique.com',
-        phone:     '+44 7700 900 221',
-        address:   '14 Rue de la Paix, Paris 75002, France',
-        avatar:    'https://i.pravatar.cc/200?img=47',
-        memberSince: '2021-03-14',
-        tier:      'Gold',
+      mainSection.style.opacity = '1';
+      mainSection.style.transform = 'translateY(0)';
+    }, 700);
+  }
+}
+
+// ──────────────────────────────────────────────
+// 2. SCROLL ANIMATIONS — IntersectionObserver
+// ──────────────────────────────────────────────
+function initScrollAnimations() {
+  // Single-reveal elements
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
       });
-    }, CONFIG.LOAD_DELAY);
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('.scroll-reveal').forEach((el) => {
+    revealObserver.observe(el);
   });
-}
 
-function apiFetchOrders() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve([]);
-    }, CONFIG.LOAD_DELAY + 200);
-  });
-}
+  // Stagger children reveal
+  const staggerObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const parent = entry.target;
+          const items = parent.querySelectorAll('.stagger-item');
+          items.forEach((item, i) => {
+            setTimeout(() => {
+              item.classList.add('revealed');
+            }, i * 110);
+          });
+          staggerObserver.unobserve(parent);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+  );
 
-function apiFetchWishlist() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve([]);
-    }, CONFIG.LOAD_DELAY + 100);
-  });
-}
-
-function apiFetchActivity() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve([]);
-    }, CONFIG.LOAD_DELAY + 300);
-  });
-}
-function apiFetchWishlist() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve([]);
-    }, CONFIG.LOAD_DELAY + 300);
-  });
-}
-
-function apiSaveUser(data) {
-  return new Promise(resolve => {
-    setTimeout(() => resolve({ success: true, user: data }), CONFIG.SAVE_DELAY);
-  });
-}
-
-function apiSavePassword(currentPass, newPass) {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      // Simulate validation
-      if (currentPass.length < 6) reject(new Error('Incorrect current password.'));
-      else if (newPass.length < 8) reject(new Error('New password must be 8+ characters.'));
-      else resolve({ success: true });
-    }, CONFIG.SAVE_DELAY);
-  });
-}
-
-// ── UTILITIES ──────────────────────────────────────────────
-
-function el(id)   { return document.getElementById(id); }
-function qs(sel)  { return document.querySelector(sel); }
-function qsa(sel) { return document.querySelectorAll(sel); }
-
-function showToast(toastEl, duration = CONFIG.TOAST_DURATION) {
-  toastEl.classList.add('show');
-  setTimeout(() => toastEl.classList.remove('show'), duration);
-}
-
-function showSkeleton(id)  { const s = el(id); if(s) s.style.display = ''; }
-function hideSkeleton(id)  { const s = el(id); if(s) s.style.display = 'none'; }
-
-function activityIcon(type) {
-  const icons = {
-    order:    `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>`,
-    wishlist: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
-    account:  `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>`,
-    review:   `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-  };
-  return icons[type] || icons.account;
-}
-
-// ── PROFILE COMPLETION ──────────────────────────────────────
-
-function calcCompletion(user) {
-  const checks = [
-    !!user.name,
-    !!user.email,
-    !!user.phone,
-    !!user.address,
-    !!user.avatar,
+  // Observe each grid/list that contains stagger items
+  const staggerParents = [
+    '.orders-grid',
+    '.wishlist-grid',
+    '.activity-card',
   ];
-  return Math.round((checks.filter(Boolean).length / checks.length) * 100);
-}
-
-function updateCompletionBar(user) {
-  const pct = calcCompletion(user);
-  const fill = el('completionFill');
-  const pctEl = el('completionPct');
-  if (!fill || !pctEl) return;
-
-  // Animate after brief delay
-  setTimeout(() => {
-    fill.style.width = pct + '%';
-    // Count up animation
-    let count = 0;
-    const step = Math.ceil(pct / 40);
-    const interval = setInterval(() => {
-      count = Math.min(count + step, pct);
-      pctEl.textContent = count + '%';
-      if (count >= pct) clearInterval(interval);
-    }, 30);
-  }, 400);
-}
-
-// ── RENDER FUNCTIONS ────────────────────────────────────────
-
-function renderUser(user) {
-  STATE.user = user;
-
-  // Header / sidebar identity
-  el('profileName').textContent  = user.name;
-  el('profileEmail').textContent = user.email;
-  if (user.avatar) el('avatarImg').src = user.avatar;
-
-  // Form fields
-  el('fieldName').value    = user.name    || '';
-  el('fieldEmail').value   = user.email   || '';
-  el('fieldPhone').value   = user.phone   || '';
-  el('fieldAddress').value = user.address || '';
-  if (el('settingName')) el('settingName').value = user.name || '';
-
-  // Completion
-  updateCompletionBar(user);
-}
-
-function renderOrders(orders, filter = 'all') {
-  const list  = el('ordersList');
-  const empty = el('ordersEmpty');
-  const badge = el('orderBadge');
-
-  const filtered = filter === 'all'
-    ? orders
-    : orders.filter(o => o.status === filter);
-
-  badge.textContent = orders.length;
-
-  if (filtered.length === 0) {
-    list.classList.add('hidden');
-    empty.classList.remove('hidden');
-    return;
-  }
-
-  empty.classList.add('hidden');
-  list.classList.remove('hidden');
-
-  list.innerHTML = filtered.map((order, i) => `
-    <div class="order-card" style="animation-delay:${i * 60}ms">
-      <div class="order-top">
-        <span class="order-id">${order.id}</span>
-        <span class="order-status status-${order.status}">${order.status}</span>
-      </div>
-      <p class="order-products">${order.products}</p>
-      <div class="order-bottom">
-        <span class="order-date">${order.date} · ${order.items} item${order.items > 1 ? 's' : ''}</span>
-        <span class="order-total">${order.total}</span>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderWishlist(items) {
-  const grid  = el('wishGrid');
-  const empty = el('wishEmpty');
-  const badge = el('wishBadge');
-
-  badge.textContent = items.length;
-
-  if (items.length === 0) {
-    grid.classList.add('hidden');
-    empty.classList.remove('hidden');
-    return;
-  }
-
-  empty.classList.add('hidden');
-  grid.classList.remove('hidden');
-
-  grid.innerHTML = items.map((item, i) => `
-    <div class="wish-card" data-id="${item.id}" style="animation-delay:${i * 60}ms">
-      <div class="wish-img-wrap">
-        <img src="${item.img}" alt="${item.name}" loading="lazy"/>
-        <div class="wish-actions">
-          <button class="wish-action-btn wish-btn-cart" data-id="${item.id}">Move to Cart</button>
-          <button class="wish-action-btn wish-btn-remove" data-id="${item.id}">Remove</button>
-        </div>
-      </div>
-      <div class="wish-info">
-        <p class="wish-name">${item.name}</p>
-        <p class="wish-price">${item.price}</p>
-      </div>
-    </div>
-  `).join('');
-
-  // Bind wishlist actions
-  grid.querySelectorAll('.wish-btn-remove').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      removeFromWishlist(btn.dataset.id);
-    });
+  staggerParents.forEach((sel) => {
+    const el = document.querySelector(sel);
+    if (el) staggerObserver.observe(el);
   });
 
-  grid.querySelectorAll('.wish-btn-cart').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      moveToCart(btn.dataset.id);
-    });
+  // Blur-to-sharp effect for section headers
+  document.querySelectorAll('.section-header').forEach((header) => {
+    const blurObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          header.style.filter = 'blur(0px)';
+          header.style.opacity = '1';
+          blurObserver.unobserve(header);
+        }
+      },
+      { threshold: 0.2 }
+    );
+    header.style.filter = 'blur(8px)';
+    header.style.opacity = '0';
+    header.style.transition = 'filter 0.9s cubic-bezier(0.16,1,0.3,1), opacity 0.9s ease';
+    blurObserver.observe(header);
   });
 }
 
-function renderActivity(items) {
-  const feed = el('activityFeed');
-  feed.classList.remove('hidden');
+// ──────────────────────────────────────────────
+// 3. NAVBAR — Scroll-aware glass intensity
+// ──────────────────────────────────────────────
+function initNavbar() {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
 
-  feed.innerHTML = items.map((item, i) => `
-    <div class="activity-item" style="animation-delay:${i * 50}ms">
-      <div class="act-icon ${item.type}">${activityIcon(item.type)}</div>
-      <div class="act-body">
-        <p class="act-title">${item.text}</p>
-        <span class="act-time">${item.time}</span>
-      </div>
-    </div>
-  `).join('');
-}
-
-// ── WISHLIST ACTIONS ────────────────────────────────────────
-
-function removeFromWishlist(id) {
-  STATE.wishlist = STATE.wishlist.filter(w => w.id !== id);
-
-  const card = qs(`.wish-card[data-id="${id}"]`);
-  if (card) {
-    card.style.transition = 'opacity 0.3s, transform 0.3s';
-    card.style.opacity    = '0';
-    card.style.transform  = 'scale(0.92)';
-    setTimeout(() => {
-      renderWishlist(STATE.wishlist);
-    }, 320);
-  }
-}
-
-function moveToCart(id) {
-  const item = STATE.wishlist.find(w => w.id === id);
-  if (!item) return;
-  showToast(el('cartToast'));
-
-  // Add to activity
-  STATE.activity.unshift({
-    type: 'order',
-    text: `${item.name} added to your cart.`,
-    time: 'Just now',
-  });
-}
-
-// ── INFO FORM ───────────────────────────────────────────────
-
-function initInfoForm() {
-  const editBtn    = el('editInfoBtn');
-  const cancelBtn  = el('cancelInfoBtn');
-  const saveBtn    = el('saveInfoBtn');
-  const formActions = el('formActions');
-  const inputs     = Array.from(qsa('#infoForm input'));
-
-  let originalValues = {};
-
-  if (!editBtn) return;
-
-  editBtn.addEventListener('click', () => {
-    STATE.editing = true;
-    inputs.forEach(input => input.removeAttribute('disabled'));
-    formActions.classList.remove('hidden');
-    editBtn.style.display = 'none';
-    inputs[0].focus();
-    // Capture originals
-    inputs.forEach(inp => { originalValues[inp.name] = inp.value; });
-  });
-
-  cancelBtn.addEventListener('click', () => {
-    STATE.editing = false;
-    // Restore
-    inputs.forEach(inp => {
-      inp.value = originalValues[inp.name] || '';
-      inp.setAttribute('disabled', '');
-    });
-    formActions.classList.add('hidden');
-    editBtn.style.display = '';
-  });
-
-  saveBtn.addEventListener('click', async () => {
-    saveBtn.disabled = true;
-    saveBtn.querySelector('span').textContent = 'Saving…';
-
-    const newData = {
-      ...STATE.user,
-      name:    el('fieldName').value.trim(),
-      email:   el('fieldEmail').value.trim(),
-      phone:   el('fieldPhone').value.trim(),
-      address: el('fieldAddress').value.trim(),
-    };
-
-    try {
-      const res = await apiSaveUser(newData);
-      if (res.success) {
-        STATE.user = newData;
-        renderUser(newData);
-
-        inputs.forEach(inp => inp.setAttribute('disabled', ''));
-        formActions.classList.add('hidden');
-        editBtn.style.display = '';
-        STATE.editing = false;
-
-        // Show toast
-        showToast(el('saveToast'));
-
-        // Log activity
-        STATE.activity.unshift({
-          type: 'account',
-          text: 'Your profile information was updated.',
-          time: 'Just now',
-        });
-      }
-    } catch (err) {
-      console.error(err);
-    } finally {
-      saveBtn.disabled = false;
-      saveBtn.querySelector('span').textContent = 'Save Changes';
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        if (window.scrollY > 20) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+        ticking = false;
+      });
+      ticking = true;
     }
   });
 }
 
-// ── AVATAR UPLOAD ───────────────────────────────────────────
+// ──────────────────────────────────────────────
+// 3.5 THEME — Persistent Dark/Light Mode
+// ──────────────────────────────────────────────
+function initTheme() {
+  const themeBtn = document.getElementById('themeToggle');
+  if (!themeBtn) return;
 
+  // Load saved preference from localStorage
+  const savedTheme = localStorage.getItem('outfique_theme');
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark');
+    updateThemeIcon(true);
+  }
+
+  themeBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const isDark = document.body.classList.toggle('dark');
+    localStorage.setItem('outfique_theme', isDark ? 'dark' : 'light');
+    updateThemeIcon(isDark);
+    showMicroFeedback(isDark ? 'Dark Mode Enabled' : 'Light Mode Enabled');
+  });
+
+  function updateThemeIcon(isDark) {
+    const icon = themeBtn.querySelector('.material-symbols-outlined');
+    if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+  }
+}
+
+// ──────────────────────────────────────────────
+// 4. SIDEBAR NAV — Active state on scroll
+// ──────────────────────────────────────────────
+function initSidebarNav() {
+  const links = document.querySelectorAll('.sidebar-link');
+  const sections = document.querySelectorAll('.profile-section');
+
+  // Click → smooth scroll + active state
+  links.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = link.dataset.section;
+      const target = document.getElementById(targetId);
+      if (target) {
+        const navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+        const top = target.getBoundingClientRect().top + window.scrollY - navH - 24;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+
+      links.forEach((l) => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  // Scroll spy
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          links.forEach((l) => {
+            l.classList.toggle('active', l.dataset.section === id);
+          });
+        }
+      });
+    },
+    { threshold: 0.35, rootMargin: '-80px 0px -50% 0px' }
+  );
+
+  sections.forEach((s) => sectionObserver.observe(s));
+}
+
+// ──────────────────────────────────────────────
+// 5. AVATAR UPLOAD — Instant preview
+// ──────────────────────────────────────────────
 function initAvatarUpload() {
-  const input  = el('avatarUpload');
-  const imgEl  = el('avatarImg');
+  const input = document.getElementById('avatarInput');
+  const img = document.getElementById('avatarImg');
+  if (!input || !img) return;
 
-  input.addEventListener('change', e => {
+  input.addEventListener('change', (e) => {
     const file = e.target.files[0];
-    if (!file) return;
+    if (!file || !file.type.startsWith('image/')) return;
+
     const reader = new FileReader();
-    reader.onload = ev => {
-      imgEl.src = ev.target.result;
-      if (STATE.user) STATE.user.avatar = ev.target.result;
-      updateCompletionBar(STATE.user);
+    reader.onload = (evt) => {
+      // Animate swap
+      img.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+      img.style.opacity = '0';
+      img.style.transform = 'scale(0.9)';
+      setTimeout(() => {
+        img.src = evt.target.result;
+        img.style.opacity = '1';
+        img.style.transform = 'scale(1)';
+        showMicroFeedback('Photo updated');
+      }, 300);
     };
     reader.readAsDataURL(file);
   });
 }
 
-// ── SECTION NAVIGATION ──────────────────────────────────────
+// ──────────────────────────────────────────────
+// 6. FORM INTERACTIONS — Focus glow + label float
+// ──────────────────────────────────────────────
+function initFormInteractions() {
+  const inputs = document.querySelectorAll('.form-input');
 
-function initNavigation() {
-  const navItems = qsa('.side-nav-item');
-  const sections = qsa('.content-section');
+  inputs.forEach((input) => {
+    // Focus animation
+    input.addEventListener('focus', () => {
+      const wrap = input.closest('.input-wrap');
+      if (wrap) {
+        wrap.style.transform = 'translateY(-1px)';
+        wrap.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      }
+    });
 
-  navItems.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.section;
+    input.addEventListener('blur', () => {
+      const wrap = input.closest('.input-wrap');
+      if (wrap) {
+        wrap.style.transform = 'translateY(0)';
+      }
+    });
 
-      // Update nav
-      navItems.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      // Show section
-      sections.forEach(s => {
-        s.classList.remove('active');
-        if (s.id === `section-${target}`) {
-          s.classList.add('active');
-          // Lazy render if needed
-          if (target === 'activity' && STATE.activity.length > 0) {
-            renderActivity(STATE.activity);
-          }
-        }
-      });
+    // Typing ripple on label
+    input.addEventListener('input', () => {
+      const label = input.closest('.form-group')?.querySelector('.form-label');
+      if (label && input.value) {
+        label.style.color = 'var(--gold)';
+        label.style.transition = 'color 0.3s ease';
+      } else if (label) {
+        label.style.color = '';
+      }
     });
   });
 }
 
-// ── ORDER FILTER ─────────────────────────────────────────────
 
-function initOrderFilters() {
-  const tabs = qsa('.filter-tab');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      STATE.orderFilter = tab.dataset.filter;
-      renderOrders(STATE.orders, STATE.orderFilter);
-    });
-  });
-}
 
-// ── SETTINGS ────────────────────────────────────────────────
+// Sync name/email display with form inputs
+function syncProfileCard() {
+  const nameInput = document.getElementById('updateName');
+  const profileName = document.querySelector('.profile-name');
 
-function initSettings() {
-  // Password toggles
-  qsa('.toggle-pass').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const input = el(btn.dataset.target);
-      if (!input) return;
-      input.type = input.type === 'password' ? 'text' : 'password';
-    });
-  });
-
-  // Update Name in Settings
-  const updateNameBtn = el('updateNameBtn');
-  if (updateNameBtn) {
-    updateNameBtn.addEventListener('click', async () => {
-      const newName = el('settingName').value.trim();
-      if (!newName) {
-        flashInput(el('settingName'), 'error');
-        return;
-      }
-
-      updateNameBtn.disabled = true;
-      const originalText = updateNameBtn.textContent;
-      updateNameBtn.textContent = 'Updating…';
-
-      try {
-        const newData = { ...STATE.user, name: newName };
-        const res = await apiSaveUser(newData);
-        if (res.success) {
-          STATE.user = newData;
-          renderUser(newData);
-          updateNameBtn.textContent = 'Updated ✓';
-          STATE.activity.unshift({
-            type: 'account',
-            text: 'Your full name was updated in settings.',
-            time: 'Just now',
-          });
-        }
-      } catch (err) {
-        updateNameBtn.textContent = 'Error';
-      } finally {
-        setTimeout(() => {
-          updateNameBtn.disabled = false;
-          updateNameBtn.textContent = originalText;
-        }, 2500);
-      }
-    });
+  if (nameInput && profileName && nameInput.value.trim()) {
+    animateTextSwap(profileName, nameInput.value.trim());
   }
 
-  // Change password
-  const changePassBtn = el('changePassBtn');
-  if (changePassBtn) {
-    changePassBtn.addEventListener('click', async () => {
-      const current = el('currentPass').value;
-      const newPass  = el('newPass').value;
-      const confirm  = el('confirmPass').value;
-
-      if (!current || !newPass || !confirm) {
-        flashInput(el('currentPass'));
-        return;
-      }
-      if (newPass !== confirm) {
-        flashInput(el('confirmPass'), 'error');
-        return;
-      }
-
-      changePassBtn.disabled = true;
-      changePassBtn.textContent = 'Updating…';
-
-      try {
-        await apiSavePassword(current, newPass);
-        el('currentPass').value = '';
-        el('newPass').value     = '';
-        el('confirmPass').value = '';
-        changePassBtn.textContent = 'Updated ✓';
-        setTimeout(() => {
-          changePassBtn.disabled    = false;
-          changePassBtn.textContent = 'Update Password';
-        }, 2500);
-
-        STATE.activity.unshift({
-          type: 'account',
-          text: 'Your password was changed successfully.',
-          time: 'Just now',
-        });
-      } catch (err) {
-        changePassBtn.textContent = err.message;
-        setTimeout(() => {
-          changePassBtn.disabled    = false;
-          changePassBtn.textContent = 'Update Password';
-        }, 2500);
-      }
-    });
-  }
-
-  // Notification toggles
-  qsa('[data-pref]').forEach(input => {
-    const pref = input.dataset.pref;
-    // Load from localStorage
-    const saved = localStorage.getItem(`outfique_pref_${pref}`);
-    if (saved !== null) input.checked = saved === 'true';
-
-    input.addEventListener('change', () => {
-      STATE.prefs[pref] = input.checked;
-      localStorage.setItem(`outfique_pref_${pref}`, input.checked);
-    });
+  // Also update info section values
+  const infoRows = document.querySelectorAll('.info-row');
+  infoRows.forEach((row) => {
+    const id = row.id;
+    let inputId, valueEl;
+    if (id === 'row-name') { inputId = 'updateName'; valueEl = row.querySelector('.info-value'); }
+    if (inputId && valueEl) {
+      const el = document.getElementById(inputId);
+      if (el && el.value.trim()) animateTextSwap(valueEl, el.value.trim());
+    }
   });
 }
 
-function flashInput(input, type = 'glow') {
-  input.style.borderColor = type === 'error' ? '#8b3a3a' : '#b8973e';
-  input.style.boxShadow   = type === 'error'
-    ? '0 0 0 3px rgba(139,58,58,0.12)'
-    : '0 0 0 3px rgba(184,151,62,0.12)';
+function animateTextSwap(el, newText) {
+  el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(-6px)';
   setTimeout(() => {
-    input.style.borderColor = '';
-    input.style.boxShadow   = '';
-  }, 1400);
+    el.textContent = newText;
+    el.style.opacity = '1';
+    el.style.transform = 'translateY(0)';
+  }, 260);
 }
 
-// ── NAVBAR ──────────────────────────────────────────────────
+// ──────────────────────────────────────────────
+// 8. PASSWORD TOGGLES
+// ──────────────────────────────────────────────
+function initPasswordToggles() {
+  document.querySelectorAll('.toggle-pass').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const wrap = btn.closest('.input-wrap');
+      const input = wrap?.querySelector('.form-input');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (!input || !icon) return;
 
-function initNavbar() {
-  const nav  = el('navbar');
-  const ham  = el('hamburger');
-  const menu = el('mobileMenu');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      icon.textContent = isHidden ? 'visibility_off' : 'visibility';
 
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 20);
-  });
-
-  ham.addEventListener('click', () => {
-    ham.classList.toggle('open');
-    menu.classList.toggle('open');
-  });
-}
-
-// ── SCROLL REVEAL ───────────────────────────────────────────
-
-function initScrollReveal() {
-  if (!('IntersectionObserver' in window)) return;
-
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity   = '1';
-        entry.target.style.transform = 'translateY(0)';
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-
-  // Observe order & wishlist cards once rendered
-  const mutObs = new MutationObserver(() => {
-    qsa('.order-card, .wish-card, .activity-item').forEach(el => {
-      if (!el.dataset.observed) {
-        el.dataset.observed = '1';
-        el.style.opacity    = '0';
-        el.style.transform  = 'translateY(14px)';
-        el.style.transition = 'opacity 0.45s ease, transform 0.45s ease';
-        obs.observe(el);
-      }
+      // Bounce animation
+      btn.style.transform = 'scale(1.25) rotate(12deg)';
+      btn.style.transition = 'transform 0.25s cubic-bezier(0.34,1.56,0.64,1)';
+      setTimeout(() => (btn.style.transform = ''), 280);
     });
   });
-  mutObs.observe(document.body, { childList: true, subtree: true });
 }
 
-// ── INIT ─────────────────────────────────────────────────────
+// ──────────────────────────────────────────────
+// 9. INFO ROW EDIT BUTTONS — Pencil animation
+// ──────────────────────────────────────────────
+function initInfoRowEdits() {
+  document.querySelectorAll('.edit-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const icon = btn.querySelector('.material-symbols-outlined');
 
-async function init() {
-  initNavbar();
-  initNavigation();
-  initOrderFilters();
-  initInfoForm();
-  initAvatarUpload();
-  initScrollReveal();
+      // Spin-wiggle
+      btn.style.transform = 'rotate(-20deg) scale(1.2)';
+      btn.style.transition = 'transform 0.2s cubic-bezier(0.34,1.56,0.64,1)';
+      setTimeout(() => {
+        btn.style.transform = 'rotate(0deg) scale(1)';
+      }, 300);
 
-  // ── Load user data ──
-  try {
-    const user = await apiFetchUser();
-    hideSkeleton('infoSkeleton');
-    el('infoForm').classList.remove('hidden');
-    renderUser(user);
-  } catch (err) {
-    console.error('Failed to load user:', err);
-  }
+      // Scroll to update section
+      const updateSection = document.getElementById('update');
+      if (updateSection) {
+        setTimeout(() => {
+          const navH = 72;
+          const top = updateSection.getBoundingClientRect().top + window.scrollY - navH - 24;
+          window.scrollTo({ top, behavior: 'smooth' });
 
-  // ── Load orders ──
-  try {
-    const orders = await apiFetchOrders();
-    STATE.orders = orders;
-    hideSkeleton('orderSkeleton');
-    renderOrders(orders, 'all');
-  } catch (err) {
-    console.error('Failed to load orders:', err);
-  }
-
-  // ── Load wishlist ──
-  try {
-    const wishlist = await apiFetchWishlist();
-    STATE.wishlist = wishlist;
-    hideSkeleton('wishSkeleton');
-    renderWishlist(wishlist);
-  } catch (err) {
-    console.error('Failed to load wishlist:', err);
-  }
-
-  // ── Load activity ──
-  try {
-    const activity = await apiFetchActivity();
-    STATE.activity = activity;
-    hideSkeleton('actSkeleton');
-    // Activity only renders when section is visited
-  } catch (err) {
-    console.error('Failed to load activity:', err);
-  }
-
-  // ── Settings ──
-  initSettings();
+          // Highlight form
+          const card = document.querySelector('.update-card');
+          if (card) {
+            card.style.transition = 'box-shadow 0.5s ease, border-color 0.5s ease';
+            card.style.boxShadow = '0 0 0 2px rgba(201,169,110,0.5), 0 12px 48px rgba(44,37,32,0.14)';
+            card.style.borderColor = 'rgba(201,169,110,0.45)';
+            setTimeout(() => {
+              card.style.boxShadow = '';
+              card.style.borderColor = '';
+            }, 1800);
+          }
+        }, 200);
+      }
+    });
+  });
 }
 
-document.addEventListener('DOMContentLoaded', init);
+// ──────────────────────────────────────────────
+// 10. WISHLIST INTERACTIONS — Heart toggle
+// ──────────────────────────────────────────────
+function initWishlistInteractions() {
+  document.querySelectorAll('.wish-remove').forEach((btn) => {
+    let removed = false;
+
+    btn.addEventListener('click', () => {
+      if (removed) return;
+      removed = true;
+
+      const card = btn.closest('.wish-card');
+      if (!card) return;
+
+      // Burst animation
+      btn.style.transform = 'scale(1.5)';
+      btn.style.color = '#c0504a';
+      btn.style.transition = 'transform 0.3s cubic-bezier(0.34,1.56,0.64,1), color 0.3s ease';
+
+      setTimeout(() => {
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+        card.style.opacity = '0';
+        card.style.transform = 'scale(0.88) translateY(-8px)';
+        setTimeout(() => {
+          card.style.display = 'none';
+          showMicroFeedback('Removed from wishlist');
+        }, 500);
+      }, 350);
+    });
+  });
+
+  // Add to bag buttons
+  document.querySelectorAll('.wish-add-btn').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+
+      const origText = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:0.95rem">check</span> Added';
+      btn.style.background = 'rgba(122,158,126,0.15)';
+      btn.style.color = '#5a8a5e';
+
+      setTimeout(() => {
+        btn.innerHTML = origText;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 2000);
+    });
+  });
+}
+
+// ──────────────────────────────────────────────
+// 11. PROFILE CARD — Subtle parallax tilt
+// ──────────────────────────────────────────────
+function initProfileCardParallax() {
+  const card = document.getElementById('profileCard');
+  if (!card) return;
+
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;   // -0.5 → 0.5
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+    const rotX = (-y * 6).toFixed(2);
+    const rotY = (x * 6).toFixed(2);
+
+    card.style.transform = `perspective(800px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
+    card.style.transition = 'transform 0.1s ease';
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+    card.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+  });
+}
+
+// ──────────────────────────────────────────────
+// 12. MICRO FEEDBACK — Floating toast util
+// ──────────────────────────────────────────────
+function showMicroFeedback(message) {
+  // Remove existing
+  const existing = document.querySelector('.micro-toast');
+  if (existing) existing.remove();
+
+  const toast = document.createElement('div');
+  toast.className = 'micro-toast';
+  toast.textContent = message;
+  Object.assign(toast.style, {
+    position: 'fixed',
+    bottom: '32px',
+    right: '32px',
+    background: 'rgba(44,37,32,0.9)',
+    color: 'var(--gold-light)',
+    padding: '12px 20px',
+    borderRadius: '10px',
+    fontSize: '0.78rem',
+    letterSpacing: '0.08em',
+    fontFamily: "'Jost', sans-serif",
+    fontWeight: '300',
+    backdropFilter: 'blur(20px)',
+    border: '1px solid rgba(201,169,110,0.25)',
+    boxShadow: '0 8px 32px rgba(44,37,32,0.2)',
+    zIndex: '9000',
+    opacity: '0',
+    transform: 'translateY(12px)',
+    transition: 'opacity 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1)',
+  });
+
+  document.body.appendChild(toast);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+    });
+  });
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateY(-8px)';
+    setTimeout(() => toast.remove(), 400);
+  }, 2600);
+}
+
+// ──────────────────────────────────────────────
+// 13. SMOOTH CURSOR DOT (luxury touch)
+// ──────────────────────────────────────────────
+(function initCursor() {
+  const dot = document.createElement('div');
+  Object.assign(dot.style, {
+    position: 'fixed',
+    width: '6px',
+    height: '6px',
+    borderRadius: '50%',
+    background: 'var(--gold)',
+    pointerEvents: 'none',
+    zIndex: '99999',
+    opacity: '0',
+    transition: 'transform 0.15s ease, opacity 0.3s ease, width 0.3s ease, height 0.3s ease',
+    transform: 'translate(-50%, -50%)',
+    mixBlendMode: 'multiply',
+  });
+  document.body.appendChild(dot);
+
+  const ring = document.createElement('div');
+  Object.assign(ring.style, {
+    position: 'fixed',
+    width: '28px',
+    height: '28px',
+    borderRadius: '50%',
+    border: '1px solid rgba(201,169,110,0.5)',
+    pointerEvents: 'none',
+    zIndex: '99998',
+    opacity: '0',
+    transition: 'transform 0.35s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease, width 0.4s ease, height 0.4s ease',
+    transform: 'translate(-50%, -50%)',
+  });
+  document.body.appendChild(ring);
+
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.opacity = '1';
+    ring.style.opacity = '1';
+    dot.style.left = mx + 'px';
+    dot.style.top = my + 'px';
+
+    requestAnimationFrame(() => {
+      ring.style.left = mx + 'px';
+      ring.style.top = my + 'px';
+    });
+  });
+
+  document.addEventListener('mouseleave', () => {
+    dot.style.opacity = '0';
+    ring.style.opacity = '0';
+  });
+
+  // Expand on interactive elements
+  document.querySelectorAll('a, button, input, label').forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      dot.style.transform = 'translate(-50%, -50%) scale(2.5)';
+      dot.style.opacity = '0.6';
+      ring.style.width = '48px';
+      ring.style.height = '48px';
+    });
+    el.addEventListener('mouseleave', () => {
+      dot.style.transform = 'translate(-50%, -50%) scale(1)';
+      dot.style.opacity = '1';
+      ring.style.width = '28px';
+      ring.style.height = '28px';
+    });
+  });
+})();

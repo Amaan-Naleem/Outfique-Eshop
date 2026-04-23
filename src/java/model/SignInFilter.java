@@ -23,7 +23,7 @@ import org.jboss.weld.context.http.Http;
  *
  * @author Amaan
  */
-@WebFilter(urlPatterns = {"/my-profile.html"})
+@WebFilter(urlPatterns = {"/my-profile.html", "/admin.html","/admin-signin.html"})
 public class SignInFilter  implements Filter{
 
     @Override
