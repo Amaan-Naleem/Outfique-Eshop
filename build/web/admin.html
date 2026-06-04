@@ -1,294 +1,382 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Outfique — Admin Panel</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="assets/Font End/css/admin.css"/>
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>Outfique — Admin Panel</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+        <link rel="stylesheet" href="assets/Font End/css/admin.css">
+        <link rel="stylesheet" href="assets/Font End/css/error-notification.css">
+        <link rel="stylesheet" href="assets/Font End/css/notify.css">
+        <link rel="stylesheet" href="assets/Font End/css/success-notification.css">
 
-</head>
-<style>
-  /* Custom Delete Modal Styles */
-  .confirm-modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(10, 10, 10, 0.85);
-    backdrop-filter: blur(12px) saturate(180%);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    opacity: 0;
-    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .confirm-modal.active {
-    display: flex;
-    opacity: 1;
-  }
-  .confirm-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 3rem 2.5rem;
-    border-radius: 16px;
-    max-width: 420px;
-    width: 90%;
-    text-align: center;
-    box-shadow: 0 30px 60px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.05);
-    transform: translateY(30px) scale(0.95);
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
-    overflow: hidden;
-  }
-  .confirm-box::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  }
-  .confirm-modal.active .confirm-box { transform: translateY(0) scale(1); }
-  
-  .confirm-icon {
-    width: 60px; height: 60px;
-    background: rgba(231, 76, 60, 0.1);
-    border: 1px solid rgba(231, 76, 60, 0.2);
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1.5rem;
-    color: var(--red);
-    font-size: 1.5rem;
-  }
 
-  .confirm-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 0.8rem; color: var(--cream); }
-  .confirm-box p { font-family: 'Montserrat', sans-serif; color: var(--text-soft); font-size: 0.85rem; line-height: 1.6; margin-bottom: 2.5rem; letter-spacing: 0.02em; }
-  .confirm-btns { display: flex; gap: 1rem; justify-content: center; }
-  
-  .btn-no { flex: 1; padding: 1rem; border: 1px solid var(--border); background: transparent; color: var(--text-soft); cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.3s; }
-  .btn-no:hover { background: rgba(255,255,255,0.05); color: var(--cream); border-color: var(--text-muted); }
-  
-  .btn-yes { flex: 1; padding: 1rem; border: none; background: var(--red); color: white; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; transition: all 0.3s; box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3); }
-  .btn-yes:hover { background: #ff5e4d; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4); }
-</style>
-<body>
 
-<!-- SIDEBAR OVERLAY -->
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    </head>
+    <body onload="loadProductData();">
 
-<!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-logo">
-    <a href="index.html">OUT<span>F</span>IQUE</a>
-    <span class="sidebar-badge">Admin Panel</span>
-  </div>
-  <nav>
-    <div class="nav-section">Main</div>
-    <button class="nav-item active" onclick="showPanel('dashboard',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-        <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
-      </svg>
-      Dashboard
-    </button>
-    <div class="nav-section">Products</div>
-    <button class="nav-item" onclick="showPanel('add',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
-      </svg>
-      Add Product
-    </button>
-    <button class="nav-item" onclick="showPanel('manage',this)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
-        <line x1="8" y1="18" x2="21" y2="18"/>
-        <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
-      </svg>
-      Manage Products
-    </button>
-  </nav>
-  <div class="sidebar-footer">
-    <a href="index.html" class="back-btn">
-      <svg width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
-      Back to Store
-    </a>
-  </div>
-</aside>
+        <!-- SIDEBAR OVERLAY -->
+        <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
 
-<!-- MAIN -->
-<div class="main">
-  <!-- TOPBAR -->
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:1rem">
-      <button class="hamburger" onclick="toggleSidebar()">
-        <span></span><span></span><span></span>
-      </button>
-      <span class="topbar-title" id="topbarTitle">Dashboard</span>
-    </div>
-    <div class="topbar-right">
-      <a href="index.html" class="home-btn">Home Page</a>
-      <span class="topbar-count" id="topbarCount">— Products</span>
-      <div class="admin-avatar">A</div>
-    </div>
-  </header>
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <a href="index.html">OUT<span>F</span>IQUE</a>
+                <span class="sidebar-badge">Admin Panel</span>
+            </div>
+            <nav>
+                <div class="nav-section">Main</div>
+                <button class="nav-item active" onclick="showPanel('dashboard', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                    <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                    </svg>
+                    Dashboard
+                </button>
 
-  <!-- CONTENT -->
-  <div class="content">
+                <div class="nav-section">Products</div>
+                <button class="nav-item" onclick="showPanel('add', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                    Add Product
+                </button>
+                <button class="nav-item" onclick="showPanel('manage', this)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+                    <line x1="8" y1="18" x2="21" y2="18"/>
+                    <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                    Manage Products
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html" class="back-btn">
+                    <svg width="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
+                    Back to Store
+                </a>
+            </div>
+        </aside>
 
-    <!-- DASHBOARD PANEL -->
-    <div class="panel active" id="panel-dashboard">
-      <h2 class="panel-title">Welcome back, <em style="font-style:italic;color:var(--gold)">Admin</em></h2>
-      <p class="panel-sub">Here's what's happening with your store today.</p>
+        <!-- MAIN -->
+        <div class="main">
 
-      <div class="dash-grid">
-        <div class="dash-card">
-          <div class="dash-icon">📦</div>
-          <span class="dash-num" id="dashTotal">0</span>
-          <div class="dash-label">Total Products</div>
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div style="display:flex;align-items:center;gap:1rem">
+                    <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <span class="topbar-title" id="topbarTitle">Dashboard</span>
+                </div>
+                <div class="topbar-right">
+                    <a href="index.html" class="home-btn">Home Page</a>
+
+                    <!-- THEME TOGGLE -->
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle light / dark">
+                        <span class="theme-toggle-knob">
+                            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                            </svg>
+                            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="4" fill="currentColor"/>
+                            <line x1="12" y1="2" x2="12" y2="4"/>
+                            <line x1="12" y1="20" x2="12" y2="22"/>
+                            <line x1="2" y1="12" x2="4" y2="12"/>
+                            <line x1="20" y1="12" x2="22" y2="12"/>
+                            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>
+                            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+                            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>
+                            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+                            </svg>
+                        </span>
+                    </button>
+
+                    <span class="topbar-count" id="topbarCount">— Products</span>
+                    <div class="admin-avatar">A</div>
+                </div>
+            </header>
+
+            <!-- CONTENT -->
+            <div class="content">
+
+                <!-- ===== DASHBOARD ===== -->
+                <div class="panel active" id="panel-dashboard">
+                    <div class="panel-head">
+                        <div class="panel-head-left">
+                            <div class="panel-eyebrow reveal">Overview · MMXXVI</div>
+                            <h2 class="panel-title reveal reveal-delay-1">Welcome back, <em>Admin</em></h2>
+                            <p class="panel-sub reveal reveal-delay-2">A quiet, considered look at what's happening across the boutique today.</p>
+                        </div>
+                    </div>
+
+                    <div class="dash-grid">
+                        <div class="dash-card reveal reveal-delay-1">
+                            <span class="dash-card-num">i.</span>
+                            <div class="dash-icon">📦</div>
+                            <span class="dash-num" id="dashTotal">0</span>
+                            <div class="dash-label">Total Products</div>
+                        </div>
+                        <div class="dash-card reveal reveal-delay-2">
+                            <span class="dash-card-num">ii.</span>
+                            <div class="dash-icon">✨</div>
+                            <span class="dash-num" id="dashCustom">0</span>
+                            <div class="dash-label">Custom Added</div>
+                        </div>
+                        <div class="dash-card reveal reveal-delay-3">
+                            <span class="dash-card-num">iii.</span>
+                            <div class="dash-icon">🗂️</div>
+                            <span class="dash-num" id="dashCats">4</span>
+                            <div class="dash-label">Categories</div>
+                        </div>
+                        <div class="dash-card reveal reveal-delay-4">
+                            <span class="dash-card-num">iv.</span>
+                            <div class="dash-icon">💰</div>
+                            <span class="dash-num" id="dashAvg">$0</span>
+                            <div class="dash-label">Avg. Price</div>
+                        </div>
+                    </div>
+
+                    <div class="divider reveal"></div>
+                    <h3 class="section-h reveal">Recent <em>arrivals</em></h3>
+                    <div id="dashRecentList"></div>
+                </div>
+
+                <!-- ===== ADD PRODUCT ===== -->
+                <div class="panel" id="panel-add">
+                    <div class="panel-head">
+                        <div class="panel-head-left">
+                            <div class="panel-eyebrow reveal">A new piece</div>
+                            <h2 class="panel-title reveal reveal-delay-1">Add a <em>product</em></h2>
+                            <p class="panel-sub reveal reveal-delay-2">Three sections, considered details. Take your time — this is how the piece will appear in the boutique.</p>
+                        </div>
+                    </div>
+
+                    <!-- ── SECTION 01 — IMAGERY ── -->
+                    <div class="form-section reveal">
+                        <div class="section-meta">
+                            <span class="section-num">01</span>
+                            <h3 class="section-title">Imagery</h3>
+                            <p class="section-desc">The first impression. One main shot, two supporting angles.</p>
+                        </div>
+                        <div class="form-body">
+                            <div class="uploads-grid">
+                                <div class="uploader is-main" id="uploader-main" data-slot="main">
+                                    <span class="uploader-tag">Main</span>
+                                    <input type="file" accept="image/*" onchange="handleFileUpload('main', this)" aria-label="Upload main image"/>
+                                    <div class="uploader-content">
+                                        <div class="uploader-icon">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                                            <polyline points="21 15 16 10 5 21"/>
+                                            </svg>
+                                        </div>
+                                        <div class="uploader-title">Main shot</div>
+                                        <div class="uploader-hint">Click or drop</div>
+                                    </div>
+                                    <button type="button" class="uploader-remove" onclick="clearUploader('main', event)" aria-label="Remove image">✕</button>
+                                </div>
+
+                                <div class="uploader" id="uploader-alt1" data-slot="alt1">
+                                    <span class="uploader-tag">Alt I</span>
+                                    <input type="file" accept="image/*" onchange="handleFileUpload('alt1', this)" aria-label="Upload alt image 1"/>
+                                    <div class="uploader-content">
+                                        <div class="uploader-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+                                            </svg>
+                                        </div>
+                                        <div class="uploader-title">Gallery</div>
+                                        <div class="uploader-hint">Optional</div>
+                                    </div>
+                                    <button type="button" class="uploader-remove" onclick="clearUploader('alt1', event)" aria-label="Remove image">✕</button>
+                                </div>
+
+                                <div class="uploader" id="uploader-alt2" data-slot="alt2">
+                                    <span class="uploader-tag">Alt II</span>
+                                    <input type="file" accept="image/*" onchange="handleFileUpload('alt2', this)" aria-label="Upload alt image 2"/>
+                                    <div class="uploader-content">
+                                        <div class="uploader-icon">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>
+                                            </svg>
+                                        </div>
+                                        <div class="uploader-title">Gallery</div>
+                                        <div class="uploader-hint">Optional</div>
+                                    </div>
+                                    <button type="button" class="uploader-remove" onclick="clearUploader('alt2', event)" aria-label="Remove image">✕</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── SECTION 02 — DETAILS ── -->
+                    <div class="form-section reveal">
+                        <div class="section-meta">
+                            <span class="section-num">02</span>
+                            <h3 class="section-title">Details</h3>
+                            <p class="section-desc">The essentials — name, price, where it sits in the collection.</p>
+                        </div>
+                        <div class="form-body">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="pName">Product Name <span class="req">*</span></label>
+                                    <div class="input-wrap"><input type="text" id="pName" placeholder="Midnight Linen Jacket"/></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pPrice">Price · USD <span class="req">*</span></label>
+                                    <div class="input-wrap"><input type="number" id="pPrice" placeholder="249" min="1"/></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pCategory">Category <span class="req">*</span></label>
+                                    <div class="input-wrap">
+                                        <select id="pCategory">
+                                            <option value="">Select category</option>
+
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="brand">Brand <span class="req">*</span></label>
+
+                                    <div class="input-wrap">
+                                        <select id="brand" onchange="loadModels();">
+                                            <option value="0">Select</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="model">Model</label>
+
+                                    <div class="input-wrap">
+                                        <select id="model">
+                                            <option value="0">Select</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="pBadge">Badge</label>
+                                    <div class="input-wrap">
+                                        <select id="pBadge">
+                                            <option value="">No badge</option>
+                                            <option value="New">New</option>
+                                            <option value="Sale">Sale</option>
+                                            <option value="Limited">Limited</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── SECTION 03 — VARIANTS ── -->
+                    <div class="form-section reveal">
+                        <div class="section-meta">
+                            <span class="section-num">03</span>
+                            <h3 class="section-title">Variants &amp; Stock</h3>
+                            <p class="section-desc">Pick the colors carried in this piece, then set how many are in the back room.</p>
+                        </div>
+                        <div class="form-body">
+                            <div class="form-group full">
+                                <label>Available Colors <span class="req">*</span></label>
+                                <!-- CUSTOM COMBO BOX -->
+                                <div class="combo" id="colorCombo">
+                                    <div class="combo-field" id="colorComboField" onclick="toggleCombo(event)">
+                                        <span class="combo-placeholder">Click to choose colors…</span>
+                                        <!-- chips inserted by JS -->
+                                    </div>
+                                    <div class="combo-menu" id="colorComboMenu">
+                                        <!-- options inserted by JS -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="qtyInput">Quantity in Stock</label>
+                                <div class="qty-block">
+                                    <input type="number" id="qtyInput" class="qty-input" value="1" min="0" max="9999" oninput="onQtyInput()"/>
+                                    <div class="qty-presets">
+                                        <span class="qty-presets-label">Quick set</span>
+                                        <button type="button" class="qty-chip" onclick="setQty(10)">10</button>
+                                        <button type="button" class="qty-chip" onclick="setQty(25)">25</button>
+                                        <button type="button" class="qty-chip" onclick="setQty(50)">50</button>
+                                        <button type="button" class="qty-chip" onclick="setQty(100)">100</button>
+                                        <button type="button" class="qty-chip" onclick="setQty(250)">250</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="submit-row reveal">
+                        <button class="btn-submit" onclick="addProduct()">
+                            Add Product <span class="arrow">→</span>
+                        </button>
+                        <button class="btn-reset" onclick="resetForm()">Clear form</button>
+                    </div>
+                    <div class="form-success" id="formSuccess">✓ Product added successfully — view it under Manage Products.</div>
+                </div>
+
+                <!-- ===== MANAGE ===== -->
+                <div class="panel" id="panel-manage">
+                    <div class="panel-head">
+                        <div class="panel-head-left">
+                            <div class="panel-eyebrow reveal">Inventory</div>
+                            <h2 class="panel-title reveal reveal-delay-1">Manage <em>products</em></h2>
+                            <p class="panel-sub reveal reveal-delay-2">Every piece currently in the boutique.</p>
+                        </div>
+                        <input class="search-input reveal reveal-delay-2" type="text" placeholder="Search by name, brand, category…" oninput="filterProducts(this.value)"/>
+                    </div>
+                    <div class="product-table-wrap reveal reveal-delay-1">
+                        <table class="product-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Category</th>
+                                    <th>Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody"></tbody>
+                        </table>
+                        <div class="empty-state" id="emptyState" style="display:none">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            <p>No products found</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /content -->
+        </div><!-- /main -->
+
+        <!-- ===== DELETE CONFIRM MODAL ===== -->
+        <div class="confirm-modal" id="deleteConfirmModal">
+            <div class="confirm-box">
+                <div class="confirm-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                    </svg>
+                </div>
+                <h3>Remove <em style="color:var(--gold);font-style:italic">product</em>?</h3>
+                <p>This is permanent. Once deleted, the piece is removed from the boutique entirely.</p>
+                <div class="confirm-btns">
+                    <button class="btn-no" onclick="closeDeleteModal()">No, Keep</button>
+                    <button class="btn-yes" id="confirmDeleteBtn">Yes, Delete</button>
+                </div>
+            </div>
         </div>
-        <div class="dash-card">
-          <div class="dash-icon">✨</div>
-          <span class="dash-num" id="dashCustom">0</span>
-          <div class="dash-label">Custom Added</div>
-        </div>
-        <div class="dash-card">
-          <div class="dash-icon">🗂️</div>
-          <span class="dash-num" id="dashCats">4</span>
-          <div class="dash-label">Categories</div>
-        </div>
-        <div class="dash-card">
-          <div class="dash-icon">💰</div>
-          <span class="dash-num" id="dashAvg">$0</span>
-          <div class="dash-label">Avg. Price</div>
-        </div>
-      </div>
 
-      <div class="divider"></div>
-      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;margin-bottom:1.2rem;">Recent Products</h3>
-      <div id="dashRecentList"></div>
-    </div>
+        <!-- TOAST -->
+        <div class="toast" id="toast"></div>
 
-    <!-- ADD PRODUCT PANEL -->
-    <div class="panel" id="panel-add">
-      <h2 class="panel-title">Add New <em style="font-style:italic;color:var(--gold)">Product</em></h2>
-      <p class="panel-sub">Fill in the details to add a new product to your store.</p>
-
-      <div class="form-grid" id="addForm">
-        <div class="form-group">
-          <label for="pName">Product Name *</label>
-          <input type="text" id="pName" placeholder="e.g. Midnight Linen Jacket"/>
-        </div>
-        <div class="form-group">
-          <label for="pPrice">Price (USD) *</label>
-          <input type="number" id="pPrice" placeholder="e.g. 249" min="1"/>
-        </div>
-        <div class="form-group">
-          <label for="pCategory">Category *</label>
-          <select id="pCategory">
-            <option value="">Select category</option>
-            <option value="Women">Women</option>
-            <option value="Men">Men</option>
-            <option value="Accessories">Accessories</option>
-            <option value="Footwear">Footwear</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="pBadge">Badge (Optional)</label>
-          <select id="pBadge">
-            <option value="">No badge</option>
-            <option value="New">New</option>
-            <option value="Sale">Sale</option>
-            <option value="Limited">Limited</option>
-          </select>
-        </div>
-        <div class="form-group full">
-          <label for="pImage">Image URL *</label>
-          <input type="url" id="pImage" placeholder="https://images.unsplash.com/..." oninput="previewImage()"/>
-          <div class="img-preview" id="imgPreview">
-            <span>Image preview will appear here</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="submit-row">
-        <button class="btn-submit" onclick="addProduct()">Add Product</button>
-        <button class="btn-reset" onclick="resetForm()">Reset</button>
-      </div>
-      <div class="form-success" id="formSuccess">✓ Product added successfully! View it in Manage Products.</div>
-    </div>
-
-    <!-- MANAGE PANEL -->
-    <div class="panel" id="panel-manage">
-      <div class="products-header">
-        <div>
-          <h2 class="panel-title">Manage <em style="font-style:italic;color:var(--gold)">Products</em></h2>
-          <p class="panel-sub" style="margin-bottom:0">All products in your store.</p>
-        </div>
-        <input class="search-input" type="text" placeholder="Search products…" oninput="filterProducts(this.value)"/>
-      </div>
-      <div class="product-table-wrap">
-        <table class="product-table">
-          <thead>
-            <tr>
-              <th>Image</th>
-              <th>Name</th>
-              <th>Price</th>
-              <th>Category</th>
-              <th>Type</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="productTableBody"></tbody>
-        </table>
-        <div class="empty-state" id="emptyState" style="display:none">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          <p>No products found</p>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- /content -->
-</div><!-- /main -->
-
-<!-- CUSTOM DELETE CONFIRMATION MODAL -->
-<div class="confirm-modal" id="deleteConfirmModal">
-  <div class="confirm-box">
-    <div class="confirm-icon">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2m-6 9 4-4m0 4-4-4"/>
-      </svg>
-    </div>
-    <h3>Remove Product?</h3>
-    <p>Are you sure you want to delete this item? This action is permanent and cannot be undone.</p>
-    <div class="confirm-btns">
-      <button class="btn-no" onclick="closeDeleteModal()">No, Cancel</button>
-      <button class="btn-yes" id="confirmDeleteBtn">Yes, Delete</button>
-    </div>
-  </div>
-</div>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<script>
-  let productToDelete = null;
-
-  // Function to be called from your table's delete button
-  window.confirmDelete = function(id) {
-    productToDelete = id;
-    document.getElementById('deleteConfirmModal').classList.add('active');
-  };
-
-  window.closeDeleteModal = function() {
-    document.getElementById('deleteConfirmModal').classList.remove('active');
-    productToDelete = null;
-  };
-
-  document.getElementById('confirmDeleteBtn').onclick = function() {
-    if (typeof deleteProduct === 'function') deleteProduct(productToDelete);
-    closeDeleteModal();
-  };
-</script>
-
-<script src="assets/Font End/js/admin.js"></script>
-</body>
+        <script src="assets/Font End/js/admin.js"></script>
+        <script src="assets/Back End/product-listening.js"></script>
+    </body>
 </html>

@@ -1,475 +1,521 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title>My Profile — Outfique</title>
-        <link rel="stylesheet" href="assets/Font End/css/my-profile.css" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile — Outfique</title>
+   <link rel="stylesheet" href="assets/Font End/css/my-profile.css" />
         <link rel="stylesheet" href="assets/Font End/css/notify.css" />
         <link rel="stylesheet" href="assets/Font End/css/loading screen.css"/>
-        <link rel="preconnect" href="https://fonts.googleapis.com"/>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-    </head>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Italiana&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
 </head>
 <body onload="getUserData();">
 
-    <!-- ══════════════════════════════ NOISE OVERLAY ══════════════════════════════ -->
-    <div class="noise-overlay"></div>
-
-    <!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-inner">
-            <div class="nav-left">
-                <a href="index.html" class="nav-link">Home</a>
-                <a href="#" class="nav-link">Shop</a>
-                <a href="#" class="nav-link">Collections</a>
-            </div>
-            <div class="nav-logo">
-                <span class="logo-word">OUT</span><span class="logo-word accent">FIQUE</span>
-            </div>
-            <div class="nav-right">
-                <a href="#" class="nav-link active">Profile</a>
-                <a href="#" class="nav-link">Wishlist</a>
-                <a href="javascript:void(0)" class="nav-link" id="themeToggle" title="Toggle Theme">
-                    <span class="material-symbols-outlined">dark_mode</span>
-                </a>
-                <a href="#" class="nav-link cart-icon">
-                    <span class="material-symbols-outlined">shopping_bag</span>
-                </a>
-            </div>
+  <!-- ══════════════════════════════ NOISE OVERLAY ══════════════════════════════ -->
+  <div class="noise-overlay"></div>
+ 
+  <!-- ══════════════════════════════ SCROLL PROGRESS BAR (top edge) ══════════════════════════════ -->
+  <div class="scroll-progress-bar"><div class="scroll-progress-fill" id="scrollProgressFill"></div></div>
+ 
+  <!-- ══════════════════════════════ FLOATING DECORATIVE ORBS (parallax bg) ══════════════════════════════ -->
+  <div class="decor-orb decor-orb-1" data-speed="0.18"></div>
+  <div class="decor-orb decor-orb-2" data-speed="-0.12"></div>
+  <div class="decor-orb decor-orb-3" data-speed="0.08"></div>
+ 
+  <!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Shop</a>
+        <a href="#" class="nav-link">Collections</a>
+      </div>
+      <div class="nav-logo">
+        <span class="logo-word">OUT</span><span class="logo-word accent">FIQUE</span>
+      </div>
+      <div class="nav-right">
+        <a href="#" class="nav-link active">Profile</a>
+        <a href="#" class="nav-link">Wishlist</a>
+        <a href="javascript:void(0)" class="nav-link" id="themeToggle" title="Toggle Theme">
+          <span class="material-symbols-outlined">dark_mode</span>
+        </a>
+        <a href="#" class="nav-link cart-icon">
+          <span class="material-symbols-outlined">shopping_bag</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+ 
+  <!-- ══════════════════════════════ HERO HEADER ══════════════════════════════ -->
+  <header class="page-header">
+    <div class="header-bg-text" data-parallax-text>PROFILE</div>
+    <div class="header-content">
+      <p class="header-eyebrow reveal-text">Member Dashboard</p>
+      <h1 class="header-title reveal-text">My <em>Outfique</em></h1>
+      <div class="header-meta">
+        <span class="header-meta-item"><span class="header-meta-dot"></span> Prestige Tier</span>
+        <span class="header-meta-divider"></span>
+        <span class="header-meta-item">Member since 2022</span>
+        <span class="header-meta-divider"></span>
+        <span class="header-meta-item">Paris · FR</span>
+      </div>
+    </div>
+    <div class="header-divider"></div>
+  </header>
+ 
+  <!-- ════════════════ THE STYLE MOOD — scroll-triggered companion ════════════════ -->
+  <aside class="style-mood" id="styleMood" aria-hidden="true">
+    <div class="mood-track">
+      <div class="mood-line"></div>
+      <div class="mood-progress" id="moodProgress"></div>
+      <div class="mood-dot" id="moodDot"></div>
+    </div>
+ 
+    <div class="mood-card" id="moodCard">
+      <div class="mood-frame">
+        <img class="mood-img active" data-mood="0" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=85" alt=""/>
+        <img class="mood-img" data-mood="1" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=85" alt=""/>
+        <img class="mood-img" data-mood="2" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=85" alt=""/>
+        <img class="mood-img" data-mood="3" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=85" alt=""/>
+        <img class="mood-img" data-mood="4" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=85" alt=""/>
+      </div>
+      <div class="mood-meta">
+        <div class="mood-step" id="moodStep">01 / 05</div>
+        <div class="mood-label" id="moodLabel">Personal</div>
+        <div class="mood-tag" id="moodTag">Your dashboard</div>
+      </div>
+    </div>
+  </aside>
+ 
+  <!-- ══════════════════════════════ MAIN LAYOUT ══════════════════════════════ -->
+  <main class="profile-layout">
+ 
+    <!-- ─────────────── LEFT: PROFILE CARD ─────────────── -->
+    <aside class="profile-sidebar">
+      <div class="profile-card glow-card" id="profileCard">
+        <div class="card-corner-tl"></div>
+        <div class="card-corner-br"></div>
+ 
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="avatarEl">
+            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=300&q=80" alt="Profile" id="avatarImg"/>
+            <label class="avatar-edit" for="avatarInput" title="Change photo">
+              <span class="material-symbols-outlined">photo_camera</span>
+            </label>
+            <input type="file" id="avatarInput" accept="image/*" hidden/>
+          </div>
+          <div class="avatar-ring"></div>
+          <div class="avatar-orbit"></div>
         </div>
-    </nav>
-
-    <!-- ══════════════════════════════ HERO HEADER ══════════════════════════════ -->
-    <header class="page-header">
-        <div class="header-bg-text">PROFILE</div>
-        <div class="header-content">
-            <p class="header-eyebrow reveal-text">Member Dashboard</p>
-            <h1 class="header-title reveal-text">My <em>Outfique</em></h1>
+        <div class="profile-card-info">
+          <h2 class="profile-name" id="profileName">Isabelle Fontaine</h2>
+          <div class="member-badge">
+            <span class="material-symbols-outlined">diamond</span>
+            <span>Prestige Member</span>
+          </div>
         </div>
-        <div class="header-divider"></div>
-    </header>
-
-    <!-- ══════════════════════════════ MAIN LAYOUT ══════════════════════════════ -->
-    <main class="profile-layout">
-
-        <!-- ─────────────── LEFT: PROFILE CARD ─────────────── -->
-        <aside class="profile-sidebar">
-            <div class="profile-card glow-card" id="profileCard">
-                <div class="profile-avatar-wrap">
-                    <div class="profile-avatar" id="avatarEl">
-                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=300&q=80" alt="Profile" id="avatarImg"/>
-                        <label class="avatar-edit" for="avatarInput" title="Change photo">
-                            <span class="material-symbols-outlined">photo_camera</span>
-                        </label>
-                        <input type="file" id="avatarInput" accept="image/*" hidden/>
-                    </div>
-                    <div class="avatar-ring"></div>
-                </div>
-                <div class="profile-card-info">
-                    <h2 class="profile-name" id="profileName">Isabelle Fontaine</h2>
-                    <div class="member-badge">
-                        <span class="material-symbols-outlined">diamond</span>
-                        <span>Prestige Member</span>
-                    </div>
-                </div>
-                <div class="profile-card-stats">
-                    <div class="stat-item">
-                        <span class="stat-num">14</span>
-                        <span class="stat-label">Orders</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-num">8</span>
-                        <span class="stat-label">Wishlist</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-num">3</span>
-                        <span class="stat-label">Reviews</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Quick Nav -->
-            <nav class="sidebar-nav">
-                <a href="#information" class="sidebar-link active" data-section="information">
-                    <span class="material-symbols-outlined">person</span>
-                    My Information
-                </a>
-                <a href="#update" class="sidebar-link" data-section="update">
-                    <span class="material-symbols-outlined">edit</span>
-                    Update Profile
-                </a>
-                <a href="#orders" class="sidebar-link" data-section="orders">
-                    <span class="material-symbols-outlined">shopping_bag</span>
-                    Recent Orders
-                </a>
-                <a href="#wishlist" class="sidebar-link" data-section="wishlist">
-                    <span class="material-symbols-outlined">favorite</span>
-                    Wishlist
-                </a>
-                <a href="#activity" class="sidebar-link" data-section="activity">
-                    <span class="material-symbols-outlined">history</span>
-                    Activity
-                </a>
-            </nav>
-        </aside>
-
-        <!-- ─────────────── RIGHT: MAIN CONTENT ─────────────── -->
-        <div class="profile-main">
-
-            <!-- ══ SECTION: MY INFORMATION ══ -->
-            <section class="profile-section" id="information">
-                <div class="section-header scroll-reveal">
-                    <div class="section-label">01 — Personal</div>
-                    <h2 class="section-title">My Information</h2>
-                </div>
-
-                <div class="info-card glass-card scroll-reveal">
-                    <div class="info-row" id="row-name">
-                        <div class="info-row-inner">
-                            <div class="info-icon">
-                                <span class="material-symbols-outlined">badge</span>
-                            </div>
-                            <div class="info-content">
-                                <span class="info-label">Full Name</span>
-                                <span class="info-value" id="userName">Isabelle Fontaine</span>
-                            </div>
-                        </div>
-                        <button class="edit-btn" title="Edit">
-                            <span class="material-symbols-outlined">edit</span>
-                        </button>
-                    </div>
-
-                    <div class="info-separator"></div>
-
-                    <div class="info-row no-hover" id="row-joined">
-                        <div class="info-row-inner">
-                            <div class="info-icon">
-                                <span class="material-symbols-outlined">calendar_today</span>
-                            </div>
-                            <div class="info-content">
-                                <span class="info-label">Member Since</span>
-                                <span class="info-value" id="date">March 2022</span>
-                            </div>
-                        </div>
-                        <div class="verified-badge">
-                            <span class="material-symbols-outlined">verified</span>
-                            Verified
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ══ SECTION: UPDATE PROFILE ══ -->
-            <section class="profile-section" id="update">
-                <div class="section-header scroll-reveal">
-                    <div class="section-label">02 — Edit</div>
-                    <h2 class="section-title">Update Profile</h2>
-                </div>
-
-                <div class="update-card glass-card scroll-reveal">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label class="form-label" for="updateName">Full Name</label>
-                            <div class="input-wrap">
-                                <span class="input-icon material-symbols-outlined">badge</span>
-                                <input type="text" id="fullName" class="form-input" placeholder="Enter your full name"/>
-                                <div class="input-line"></div>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="currentPassword">Current Password</label>
-                            <div class="input-wrap">
-                                <span class="input-icon material-symbols-outlined">lock_open</span>
-                                <input type="password" id="currentPassword" class="form-input" placeholder="••••••••"/>
-                                <button class="toggle-pass" type="button">
-                                    <span class="material-symbols-outlined">visibility</span>
-                                </button>
-                                <div class="input-line"></div>
-                            </div>
-                        </div>
-
-                        <div class="form-group form-group--full">
-                            <div class="password-section-label">
-                                <span class="material-symbols-outlined">lock</span>
-                                Change Password
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="newPassword">New Password</label>
-                            <div class="input-wrap">
-                                <span class="input-icon material-symbols-outlined">lock</span>
-                                <input type="password" id="newpassword" class="form-input" placeholder="••••••••"/>
-                                <button class="toggle-pass" type="button">
-                                    <span class="material-symbols-outlined">visibility</span>
-                                </button>
-                                <div class="input-line"></div>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="confirmPassword">Confirm Password</label>
-                            <div class="input-wrap">
-                                <span class="input-icon material-symbols-outlined">lock_reset</span>
-                                <input type="password" id="confirmPassword" class="form-input" placeholder="••••••••"/>
-                                <button class="toggle-pass" type="button">
-                                    <span class="material-symbols-outlined">visibility</span>
-                                </button>
-                                <div class="input-line"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-actions">
-                        <button class="btn-secondary" type="button" id="cancelBtn">
-                            <span>Cancel</span>
-                        </button>
-                        <button class="btn-primary" type="button" id="updateBtn" onclick="UpdateProfile();">
-                            <span class="btn-text">Update Profile</span>
-                            <span class="btn-icon material-symbols-outlined">arrow_forward</span>
-                            <span class="btn-shimmer"></span>
-                        </button>
-                    </div>
-
-                    <!-- Success toast -->
-                    <div class="success-toast" id="successToast">
-                        <span class="material-symbols-outlined">check_circle</span>
-                        Profile updated successfully
-                    </div>
-                </div>
-            </section>
-
-            <!-- ══ SECTION: RECENT ORDERS ══ -->
-            <section class="profile-section" id="orders">
-                <div class="section-header scroll-reveal">
-                    <div class="section-label">03 — History</div>
-                    <h2 class="section-title">Recent Orders</h2>
-                </div>
-
-                <div class="orders-grid scroll-reveal">
-                    <div class="order-card glass-card stagger-item">
-                        <div class="order-img">
-                            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=200&q=80" alt="Order"/>
-                        </div>
-                        <div class="order-info">
-                            <span class="order-id">#OFQ-2024-0891</span>
-                            <span class="order-name">Silk Draped Blazer</span>
-                            <span class="order-date">12 April, 2025</span>
-                        </div>
-                        <div class="order-right">
-                            <span class="order-price">€ 420</span>
-                            <span class="order-status delivered">Delivered</span>
-                        </div>
-                    </div>
-
-                    <div class="order-card glass-card stagger-item">
-                        <div class="order-img">
-                            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=200&q=80" alt="Order"/>
-                        </div>
-                        <div class="order-info">
-                            <span class="order-id">#OFQ-2024-0842</span>
-                            <span class="order-name">Cashmere Wrap Coat</span>
-                            <span class="order-date">3 March, 2025</span>
-                        </div>
-                        <div class="order-right">
-                            <span class="order-price">€ 895</span>
-                            <span class="order-status processing">Processing</span>
-                        </div>
-                    </div>
-
-                    <div class="order-card glass-card stagger-item">
-                        <div class="order-img">
-                            <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=200&q=80" alt="Order"/>
-                        </div>
-                        <div class="order-info">
-                            <span class="order-id">#OFQ-2024-0799</span>
-                            <span class="order-name">Linen Midi Dress</span>
-                            <span class="order-date">19 Jan, 2025</span>
-                        </div>
-                        <div class="order-right">
-                            <span class="order-price">€ 310</span>
-                            <span class="order-status delivered">Delivered</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ══ SECTION: WISHLIST PREVIEW ══ -->
-            <section class="profile-section" id="wishlist">
-                <div class="section-header scroll-reveal">
-                    <div class="section-label">04 — Saved</div>
-                    <h2 class="section-title">My Wishlist</h2>
-                </div>
-
-                <div class="wishlist-grid scroll-reveal">
-                    <div class="wish-card stagger-item">
-                        <div class="wish-img-wrap">
-                            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Wishlist item"/>
-                            <div class="wish-overlay">
-                                <button class="wish-add-btn">
-                                    <span class="material-symbols-outlined">shopping_bag</span>
-                                    Add to Bag
-                                </button>
-                            </div>
-                            <button class="wish-remove">
-                                <span class="material-symbols-outlined">favorite</span>
-                            </button>
-                        </div>
-                        <div class="wish-info">
-                            <span class="wish-name">Ivory Organza Blouse</span>
-                            <span class="wish-price">€ 285</span>
-                        </div>
-                    </div>
-
-                    <div class="wish-card stagger-item">
-                        <div class="wish-img-wrap">
-                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Wishlist item"/>
-                            <div class="wish-overlay">
-                                <button class="wish-add-btn">
-                                    <span class="material-symbols-outlined">shopping_bag</span>
-                                    Add to Bag
-                                </button>
-                            </div>
-                            <button class="wish-remove">
-                                <span class="material-symbols-outlined">favorite</span>
-                            </button>
-                        </div>
-                        <div class="wish-info">
-                            <span class="wish-name">Tailored Wide-Leg Trousers</span>
-                            <span class="wish-price">€ 380</span>
-                        </div>
-                    </div>
-
-                    <div class="wish-card stagger-item">
-                        <div class="wish-img-wrap">
-                            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Wishlist item"/>
-                            <div class="wish-overlay">
-                                <button class="wish-add-btn">
-                                    <span class="material-symbols-outlined">shopping_bag</span>
-                                    Add to Bag
-                                </button>
-                            </div>
-                            <button class="wish-remove">
-                                <span class="material-symbols-outlined">favorite</span>
-                            </button>
-                        </div>
-                        <div class="wish-info">
-                            <span class="wish-name">Slip Satin Evening Dress</span>
-                            <span class="wish-price">€ 620</span>
-                        </div>
-                    </div>
-
-                    <div class="wish-card stagger-item">
-                        <div class="wish-img-wrap">
-                            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80" alt="Wishlist item"/>
-                            <div class="wish-overlay">
-                                <button class="wish-add-btn">
-                                    <span class="material-symbols-outlined">shopping_bag</span>
-                                    Add to Bag
-                                </button>
-                            </div>
-                            <button class="wish-remove">
-                                <span class="material-symbols-outlined">favorite</span>
-                            </button>
-                        </div>
-                        <div class="wish-info">
-                            <span class="wish-name">Structured Leather Tote</span>
-                            <span class="wish-price">€ 750</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ══ SECTION: ACTIVITY ══ -->
-            <section class="profile-section" id="activity">
-                <div class="section-header scroll-reveal">
-                    <div class="section-label">05 — Log</div>
-                    <h2 class="section-title">Account Activity</h2>
-                </div>
-
-                <div class="activity-card glass-card scroll-reveal">
-                    <div class="activity-row stagger-item">
-                        <div class="activity-icon success">
-                            <span class="material-symbols-outlined">login</span>
-                        </div>
-                        <div class="activity-text">
-                            <span class="activity-title">Signed in</span>
-                            <span class="activity-sub">Paris, France · Chrome on macOS</span>
-                        </div>
-                        <span class="activity-time">Today, 10:24 AM</span>
-                    </div>
-
-                    <div class="activity-row stagger-item">
-                        <div class="activity-icon neutral">
-                            <span class="material-symbols-outlined">shopping_bag</span>
-                        </div>
-                        <div class="activity-text">
-                            <span class="activity-title">Order Placed — #OFQ-2024-0891</span>
-                            <span class="activity-sub">Silk Draped Blazer · Qty 1</span>
-                        </div>
-                        <span class="activity-time">Apr 12, 2025</span>
-                    </div>
-
-                    <div class="activity-row stagger-item">
-                        <div class="activity-icon neutral">
-                            <span class="material-symbols-outlined">favorite</span>
-                        </div>
-                        <div class="activity-text">
-                            <span class="activity-title">Item added to Wishlist</span>
-                            <span class="activity-sub">Ivory Organza Blouse</span>
-                        </div>
-                        <span class="activity-time">Apr 10, 2025</span>
-                    </div>
-
-                    <div class="activity-row stagger-item">
-                        <div class="activity-icon warning">
-                            <span class="material-symbols-outlined">lock</span>
-                        </div>
-                        <div class="activity-text">
-                            <span class="activity-title">Password Changed</span>
-                            <span class="activity-sub">Security update applied</span>
-                        </div>
-                        <span class="activity-time">Mar 28, 2025</span>
-                    </div>
-
-                    <div class="activity-row stagger-item">
-                        <div class="activity-icon success">
-                            <span class="material-symbols-outlined">local_shipping</span>
-                        </div>
-                        <div class="activity-text">
-                            <span class="activity-title">Order Delivered — #OFQ-2024-0799</span>
-                            <span class="activity-sub">Linen Midi Dress</span>
-                        </div>
-                        <span class="activity-time">Jan 24, 2025</span>
-                    </div>
-                </div>
-            </section>
-
-        </div><!-- /profile-main -->
-    </main>
-
-    <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
-    <footer class="profile-footer">
-        <div class="footer-inner">
-            <div class="footer-logo">OUTFIQUE</div>
-            <p class="footer-text">© 2025 Outfique. Crafted for the discerning.</p>
-            <div class="footer-links">
-                <a href="#">Privacy</a>
-                <span>·</span>
-                <a href="#">Terms</a>
-                <span>·</span>
-                <a href="#">Contact</a>
-            </div>
+        <div class="profile-card-stats">
+          <div class="stat-item">
+            <span class="stat-num" data-counter="14">0</span>
+            <span class="stat-label">Orders</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-counter="8">0</span>
+            <span class="stat-label">Wishlist</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-counter="3">0</span>
+            <span class="stat-label">Reviews</span>
+          </div>
         </div>
-    </footer>
-
-    
-    <!--ofq profile sync loader-->
+      </div>
+ 
+      <!-- Quick Nav -->
+      <nav class="sidebar-nav">
+        <a href="#information" class="sidebar-link active" data-section="information">
+          <span class="material-symbols-outlined">person</span>
+          My Information
+          <span class="sidebar-arrow material-symbols-outlined">arrow_forward</span>
+        </a>
+        <a href="#update" class="sidebar-link" data-section="update">
+          <span class="material-symbols-outlined">edit</span>
+          Update Profile
+          <span class="sidebar-arrow material-symbols-outlined">arrow_forward</span>
+        </a>
+        <a href="#orders" class="sidebar-link" data-section="orders">
+          <span class="material-symbols-outlined">shopping_bag</span>
+          Recent Orders
+          <span class="sidebar-arrow material-symbols-outlined">arrow_forward</span>
+        </a>
+        <a href="#wishlist" class="sidebar-link" data-section="wishlist">
+          <span class="material-symbols-outlined">favorite</span>
+          Wishlist
+          <span class="sidebar-arrow material-symbols-outlined">arrow_forward</span>
+        </a>
+        <a href="#activity" class="sidebar-link" data-section="activity">
+          <span class="material-symbols-outlined">history</span>
+          Activity
+          <span class="sidebar-arrow material-symbols-outlined">arrow_forward</span>
+        </a>
+      </nav>
+ 
+      <!-- Tier card -->
+      <div class="tier-card">
+        <div class="tier-card-bg"></div>
+        <div class="tier-eyebrow">Tier Progress</div>
+        <div class="tier-title">Prestige</div>
+        <div class="tier-bar"><div class="tier-bar-fill"></div></div>
+        <div class="tier-meta"><span>€ 2,140 / 3,000</span><span>71%</span></div>
+        <div class="tier-foot">€ 860 to <em>Maison</em> tier</div>
+      </div>
+    </aside>
+ 
+    <!-- ─────────────── RIGHT: MAIN CONTENT ─────────────── -->
+    <div class="profile-main">
+ 
+      <!-- ══ SECTION: MY INFORMATION ══ -->
+      <section class="profile-section" id="information">
+        <div class="section-header scroll-reveal">
+          <div class="section-label"><span class="section-num">01</span><span class="section-line"></span>Personal</div>
+          <h2 class="section-title">My Information</h2>
+        </div>
+ 
+        <div class="info-card glass-card scroll-reveal">
+          <div class="info-row" id="row-name">
+            <div class="info-row-inner">
+              <div class="info-icon">
+                <span class="material-symbols-outlined">badge</span>
+              </div>
+              <div class="info-content">
+                <span class="info-label">Full Name</span>
+                <span class="info-value" id="userName">Isabelle Fontaine</span>
+              </div>
+            </div>
+            <button class="edit-btn" title="Edit">
+              <span class="material-symbols-outlined">edit</span>
+            </button>
+          </div>
+ 
+          <div class="info-separator"></div>
+ 
+          <div class="info-row no-hover" id="row-joined">
+            <div class="info-row-inner">
+              <div class="info-icon">
+                <span class="material-symbols-outlined">calendar_today</span>
+              </div>
+              <div class="info-content">
+                <span class="info-label">Member Since</span>
+                <span class="info-value" id="date">March 2022</span>
+              </div>
+            </div>
+            <div class="verified-badge">
+              <span class="material-symbols-outlined">verified</span>
+              Verified
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- ══ SECTION: UPDATE PROFILE ══ -->
+      <section class="profile-section" id="update">
+        <div class="section-header scroll-reveal">
+          <div class="section-label"><span class="section-num">02</span><span class="section-line"></span>Edit</div>
+          <h2 class="section-title">Update Profile</h2>
+        </div>
+ 
+        <div class="update-card glass-card scroll-reveal">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="fullName">Full Name</label>
+              <div class="input-wrap">
+                <span class="input-icon material-symbols-outlined">badge</span>
+                <input type="text" id="fullName" class="form-input" placeholder="Enter your full name"/>
+                <div class="input-line"></div>
+              </div>
+            </div>
+ 
+            <div class="form-group">
+              <label class="form-label" for="currentPassword">Current Password</label>
+              <div class="input-wrap">
+                <span class="input-icon material-symbols-outlined">lock_open</span>
+                <input type="password" id="currentPassword" class="form-input" placeholder="••••••••"/>
+                <button class="toggle-pass" type="button">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+                <div class="input-line"></div>
+              </div>
+            </div>
+ 
+            <div class="form-group form-group--full">
+              <div class="password-section-label">
+                <span class="material-symbols-outlined">lock</span>
+                Change Password
+              </div>
+            </div>
+ 
+            <div class="form-group">
+              <label class="form-label" for="updatePassword">New Password</label>
+              <div class="input-wrap">
+                <span class="input-icon material-symbols-outlined">lock</span>
+                <input type="password" id="newPassword" class="form-input" placeholder="••••••••"/>
+                <button class="toggle-pass" type="button">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+                <div class="input-line"></div>
+              </div>
+            </div>
+ 
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">Confirm Password</label>
+              <div class="input-wrap">
+                <span class="input-icon material-symbols-outlined">lock_reset</span>
+                <input type="password" id="confirmPassword" class="form-input" placeholder="••••••••"/>
+                <button class="toggle-pass" type="button">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+                <div class="input-line"></div>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="form-actions">
+            <button class="btn-secondary" type="button" id="cancelBtn">
+              <span>Cancel</span>
+            </button>
+              <button class="btn-primary" type="button" id="updateBtn" onclick="saveChanges();">
+              <span class="btn-text">Update Profile</span>
+              <span class="btn-icon material-symbols-outlined">arrow_forward</span>
+              <span class="btn-shimmer"></span>
+            </button>
+          </div>
+ 
+          
+        </div>
+      </section>
+ 
+      <!-- ══ SECTION: RECENT ORDERS ══ -->
+      <section class="profile-section" id="orders">
+        <div class="section-header scroll-reveal">
+          <div class="section-label"><span class="section-num">03</span><span class="section-line"></span>History</div>
+          <h2 class="section-title">Recent Orders</h2>
+        </div>
+ 
+        <div class="orders-grid scroll-reveal">
+          <div class="order-card glass-card stagger-item tilt-card">
+            <div class="order-img">
+              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=200&q=80" alt="Order"/>
+            </div>
+            <div class="order-info">
+              <span class="order-id">#OFQ-2024-0891</span>
+              <span class="order-name">Silk Draped Blazer</span>
+              <span class="order-date">12 April, 2025</span>
+            </div>
+            <div class="order-right">
+              <span class="order-price">€ 420</span>
+              <span class="order-status delivered">
+                <span class="status-dot"></span>Delivered
+              </span>
+            </div>
+          </div>
+ 
+          <div class="order-card glass-card stagger-item tilt-card">
+            <div class="order-img">
+              <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=200&q=80" alt="Order"/>
+            </div>
+            <div class="order-info">
+              <span class="order-id">#OFQ-2024-0842</span>
+              <span class="order-name">Cashmere Wrap Coat</span>
+              <span class="order-date">3 March, 2025</span>
+            </div>
+            <div class="order-right">
+              <span class="order-price">€ 895</span>
+              <span class="order-status processing">
+                <span class="status-dot"></span>Processing
+              </span>
+            </div>
+          </div>
+ 
+          <div class="order-card glass-card stagger-item tilt-card">
+            <div class="order-img">
+              <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=200&q=80" alt="Order"/>
+            </div>
+            <div class="order-info">
+              <span class="order-id">#OFQ-2024-0799</span>
+              <span class="order-name">Linen Midi Dress</span>
+              <span class="order-date">19 Jan, 2025</span>
+            </div>
+            <div class="order-right">
+              <span class="order-price">€ 310</span>
+              <span class="order-status delivered">
+                <span class="status-dot"></span>Delivered
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- ══ SECTION: WISHLIST PREVIEW ══ -->
+      <section class="profile-section" id="wishlist">
+        <div class="section-header scroll-reveal">
+          <div class="section-label"><span class="section-num">04</span><span class="section-line"></span>Saved</div>
+          <h2 class="section-title">My Wishlist</h2>
+        </div>
+ 
+        <div class="wishlist-grid scroll-reveal">
+          <div class="wish-card stagger-item">
+            <div class="wish-img-wrap">
+              <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Wishlist item"/>
+              <div class="wish-overlay">
+                <button class="wish-add-btn">
+                  <span class="material-symbols-outlined">shopping_bag</span>
+                  Add to Bag
+                </button>
+              </div>
+              <button class="wish-remove">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+              <div class="wish-tag">New</div>
+            </div>
+            <div class="wish-info">
+              <span class="wish-name">Ivory Organza Blouse</span>
+              <span class="wish-price">€ 285</span>
+            </div>
+          </div>
+ 
+          <div class="wish-card stagger-item">
+            <div class="wish-img-wrap">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Wishlist item"/>
+              <div class="wish-overlay">
+                <button class="wish-add-btn">
+                  <span class="material-symbols-outlined">shopping_bag</span>
+                  Add to Bag
+                </button>
+              </div>
+              <button class="wish-remove">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+            </div>
+            <div class="wish-info">
+              <span class="wish-name">Tailored Wide-Leg Trousers</span>
+              <span class="wish-price">€ 380</span>
+            </div>
+          </div>
+ 
+          <div class="wish-card stagger-item">
+            <div class="wish-img-wrap">
+              <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&q=80" alt="Wishlist item"/>
+              <div class="wish-overlay">
+                <button class="wish-add-btn">
+                  <span class="material-symbols-outlined">shopping_bag</span>
+                  Add to Bag
+                </button>
+              </div>
+              <button class="wish-remove">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+              <div class="wish-tag">Limited</div>
+            </div>
+            <div class="wish-info">
+              <span class="wish-name">Slip Satin Evening Dress</span>
+              <span class="wish-price">€ 620</span>
+            </div>
+          </div>
+ 
+          <div class="wish-card stagger-item">
+            <div class="wish-img-wrap">
+              <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=80" alt="Wishlist item"/>
+              <div class="wish-overlay">
+                <button class="wish-add-btn">
+                  <span class="material-symbols-outlined">shopping_bag</span>
+                  Add to Bag
+                </button>
+              </div>
+              <button class="wish-remove">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+            </div>
+            <div class="wish-info">
+              <span class="wish-name">Structured Leather Tote</span>
+              <span class="wish-price">€ 750</span>
+            </div>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- ══ SECTION: ACTIVITY ══ -->
+      <section class="profile-section" id="activity">
+        <div class="section-header scroll-reveal">
+          <div class="section-label"><span class="section-num">05</span><span class="section-line"></span>Log</div>
+          <h2 class="section-title">Account Activity</h2>
+        </div>
+ 
+        <div class="activity-card glass-card scroll-reveal">
+          <div class="activity-timeline-line"><div class="activity-timeline-fill"></div></div>
+ 
+          <div class="activity-row stagger-item">
+            <div class="activity-icon success">
+              <span class="material-symbols-outlined">login</span>
+            </div>
+            <div class="activity-text">
+              <span class="activity-title">Signed in</span>
+              <span class="activity-sub">Paris, France · Chrome on macOS</span>
+            </div>
+            <span class="activity-time">Today, 10:24 AM</span>
+          </div>
+ 
+          <div class="activity-row stagger-item">
+            <div class="activity-icon neutral">
+              <span class="material-symbols-outlined">shopping_bag</span>
+            </div>
+            <div class="activity-text">
+              <span class="activity-title">Order Placed — #OFQ-2024-0891</span>
+              <span class="activity-sub">Silk Draped Blazer · Qty 1</span>
+            </div>
+            <span class="activity-time">Apr 12, 2025</span>
+          </div>
+ 
+          <div class="activity-row stagger-item">
+            <div class="activity-icon neutral">
+              <span class="material-symbols-outlined">favorite</span>
+            </div>
+            <div class="activity-text">
+              <span class="activity-title">Item added to Wishlist</span>
+              <span class="activity-sub">Ivory Organza Blouse</span>
+            </div>
+            <span class="activity-time">Apr 10, 2025</span>
+          </div>
+ 
+          <div class="activity-row stagger-item">
+            <div class="activity-icon warning">
+              <span class="material-symbols-outlined">lock</span>
+            </div>
+            <div class="activity-text">
+              <span class="activity-title">Password Changed</span>
+              <span class="activity-sub">Security update applied</span>
+            </div>
+            <span class="activity-time">Mar 28, 2025</span>
+          </div>
+ 
+          <div class="activity-row stagger-item">
+            <div class="activity-icon success">
+              <span class="material-symbols-outlined">local_shipping</span>
+            </div>
+            <div class="activity-text">
+              <span class="activity-title">Order Delivered — #OFQ-2024-0799</span>
+              <span class="activity-sub">Linen Midi Dress</span>
+            </div>
+            <span class="activity-time">Jan 24, 2025</span>
+          </div>
+        </div>
+      </section>
+ 
+    </div><!-- /profile-main -->
+  </main>
+ 
+  <!--ofq profile sync loader-->
 <div id="ofqVeil" class="ofq-veil is-gone">
 
   <div class="ofq-stack" role="status" aria-live="polite" aria-label="Updating your profile, please wait">
@@ -520,7 +566,7 @@
       <span></span>
       <span></span>
     </div>
-<!DOCTYPE html>
+
     <div class="ofq-rail" aria-hidden="true">
       <div class="ofq-rail__fill"></div>
     </div>
@@ -528,7 +574,20 @@
   </div>
 </div>
 <!--ofq profile sync loader-->
-
+  <!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+  <footer class="profile-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">OUTFIQUE</div>
+      <p class="footer-text">© 2025 Outfique. Crafted for the discerning.</p>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <span>·</span>
+        <a href="#">Terms</a>
+        <span>·</span>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </footer>
     <script src="assets/Font End/js/my-profile.js"></script>
     <script src="assets/Back End/my-account.js"></script>
 </body>

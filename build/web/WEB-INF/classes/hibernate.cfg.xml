@@ -13,7 +13,9 @@
        
         <mapping class="hibernate.User"/>
         <mapping class="hibernate.Admin" />
-      
-
+        <mapping class ="hibernate.Brand"/>
+        <mapping class ="hibernate.Model"/>
+        <mapping class ="hibernate.Color"/>
+        <mapping class ="hibernate.Condition"/>
     </session-factory>
 </hibernate-configuration>

@@ -1,6 +1,9 @@
 /* ═══════════════════════════════════════════════════════════════
-   OUTFIQUE — My Profile JavaScript
+   OUTFIQUE — My Profile JavaScript  ·  ENHANCED EDITION
    UI Animations Only · No backend · No validation
+   + Style Mood scroll-trigger companion
+   + Scroll progress bar · Parallax orbs · Header text drift
+   + Animated counters · Tier bar fill · Activity timeline draw
 ═══════════════════════════════════════════════════════════════ */
 
 'use strict';
@@ -21,10 +24,19 @@ document.addEventListener('DOMContentLoaded', () => {
   initWishlistInteractions();
   initProfileCardParallax();
   initTheme();
+
+  // ✦ NEW enhancements
+  initScrollProgressBar();
+  initStyleMood();
+  initParallaxOrbs();
+  initHeaderParallax();
+  initStatCounters();
+  initTierBar();
+  initActivityTimeline();
+  initOrderTilt();
 });
 
 function initPageLoad() {
-  // Stagger reveal the main content
   const mainSection = document.querySelector('.profile-main');
   if (mainSection) {
     mainSection.style.opacity = '0';
@@ -42,7 +54,6 @@ function initPageLoad() {
 // 2. SCROLL ANIMATIONS — IntersectionObserver
 // ──────────────────────────────────────────────
 function initScrollAnimations() {
-  // Single-reveal elements
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -59,7 +70,6 @@ function initScrollAnimations() {
     revealObserver.observe(el);
   });
 
-  // Stagger children reveal
   const staggerObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -78,18 +88,13 @@ function initScrollAnimations() {
     { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
   );
 
-  // Observe each grid/list that contains stagger items
-  const staggerParents = [
-    '.orders-grid',
-    '.wishlist-grid',
-    '.activity-card',
-  ];
+  const staggerParents = ['.orders-grid', '.wishlist-grid', '.activity-card'];
   staggerParents.forEach((sel) => {
     const el = document.querySelector(sel);
     if (el) staggerObserver.observe(el);
   });
 
-  // Blur-to-sharp effect for section headers
+  // Blur-to-sharp section headers
   document.querySelectorAll('.section-header').forEach((header) => {
     const blurObserver = new IntersectionObserver(
       ([entry]) => {
@@ -138,7 +143,6 @@ function initTheme() {
   const themeBtn = document.getElementById('themeToggle');
   if (!themeBtn) return;
 
-  // Load saved preference from localStorage
   const savedTheme = localStorage.getItem('outfique_theme');
   if (savedTheme === 'dark') {
     document.body.classList.add('dark');
@@ -166,7 +170,6 @@ function initSidebarNav() {
   const links = document.querySelectorAll('.sidebar-link');
   const sections = document.querySelectorAll('.profile-section');
 
-  // Click → smooth scroll + active state
   links.forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
@@ -183,7 +186,6 @@ function initSidebarNav() {
     });
   });
 
-  // Scroll spy
   const sectionObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -215,7 +217,6 @@ function initAvatarUpload() {
 
     const reader = new FileReader();
     reader.onload = (evt) => {
-      // Animate swap
       img.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
       img.style.opacity = '0';
       img.style.transform = 'scale(0.9)';
@@ -231,13 +232,12 @@ function initAvatarUpload() {
 }
 
 // ──────────────────────────────────────────────
-// 6. FORM INTERACTIONS — Focus glow + label float
+// 6. FORM INTERACTIONS
 // ──────────────────────────────────────────────
 function initFormInteractions() {
   const inputs = document.querySelectorAll('.form-input');
 
   inputs.forEach((input) => {
-    // Focus animation
     input.addEventListener('focus', () => {
       const wrap = input.closest('.input-wrap');
       if (wrap) {
@@ -248,12 +248,9 @@ function initFormInteractions() {
 
     input.addEventListener('blur', () => {
       const wrap = input.closest('.input-wrap');
-      if (wrap) {
-        wrap.style.transform = 'translateY(0)';
-      }
+      if (wrap) wrap.style.transform = 'translateY(0)';
     });
 
-    // Typing ripple on label
     input.addEventListener('input', () => {
       const label = input.closest('.form-group')?.querySelector('.form-label');
       if (label && input.value) {
@@ -266,23 +263,19 @@ function initFormInteractions() {
   });
 }
 
-
-
-// Sync name/email display with form inputs
 function syncProfileCard() {
-  const nameInput = document.getElementById('updateName');
+  const nameInput = document.getElementById('fullName');
   const profileName = document.querySelector('.profile-name');
 
   if (nameInput && profileName && nameInput.value.trim()) {
     animateTextSwap(profileName, nameInput.value.trim());
   }
 
-  // Also update info section values
   const infoRows = document.querySelectorAll('.info-row');
   infoRows.forEach((row) => {
     const id = row.id;
     let inputId, valueEl;
-    if (id === 'row-name') { inputId = 'updateName'; valueEl = row.querySelector('.info-value'); }
+    if (id === 'row-name') { inputId = 'fullName'; valueEl = row.querySelector('.info-value'); }
     if (inputId && valueEl) {
       const el = document.getElementById(inputId);
       if (el && el.value.trim()) animateTextSwap(valueEl, el.value.trim());
@@ -316,7 +309,6 @@ function initPasswordToggles() {
       input.type = isHidden ? 'text' : 'password';
       icon.textContent = isHidden ? 'visibility_off' : 'visibility';
 
-      // Bounce animation
       btn.style.transform = 'scale(1.25) rotate(12deg)';
       btn.style.transition = 'transform 0.25s cubic-bezier(0.34,1.56,0.64,1)';
       setTimeout(() => (btn.style.transform = ''), 280);
@@ -325,22 +317,19 @@ function initPasswordToggles() {
 }
 
 // ──────────────────────────────────────────────
-// 9. INFO ROW EDIT BUTTONS — Pencil animation
+// 9. INFO ROW EDIT BUTTONS
 // ──────────────────────────────────────────────
 function initInfoRowEdits() {
   document.querySelectorAll('.edit-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const icon = btn.querySelector('.material-symbols-outlined');
 
-      // Spin-wiggle
       btn.style.transform = 'rotate(-20deg) scale(1.2)';
       btn.style.transition = 'transform 0.2s cubic-bezier(0.34,1.56,0.64,1)';
       setTimeout(() => {
         btn.style.transform = 'rotate(0deg) scale(1)';
       }, 300);
 
-      // Scroll to update section
       const updateSection = document.getElementById('update');
       if (updateSection) {
         setTimeout(() => {
@@ -348,7 +337,6 @@ function initInfoRowEdits() {
           const top = updateSection.getBoundingClientRect().top + window.scrollY - navH - 24;
           window.scrollTo({ top, behavior: 'smooth' });
 
-          // Highlight form
           const card = document.querySelector('.update-card');
           if (card) {
             card.style.transition = 'box-shadow 0.5s ease, border-color 0.5s ease';
@@ -366,7 +354,7 @@ function initInfoRowEdits() {
 }
 
 // ──────────────────────────────────────────────
-// 10. WISHLIST INTERACTIONS — Heart toggle
+// 10. WISHLIST INTERACTIONS
 // ──────────────────────────────────────────────
 function initWishlistInteractions() {
   document.querySelectorAll('.wish-remove').forEach((btn) => {
@@ -379,7 +367,6 @@ function initWishlistInteractions() {
       const card = btn.closest('.wish-card');
       if (!card) return;
 
-      // Burst animation
       btn.style.transform = 'scale(1.5)';
       btn.style.color = '#c0504a';
       btn.style.transition = 'transform 0.3s cubic-bezier(0.34,1.56,0.64,1), color 0.3s ease';
@@ -396,11 +383,9 @@ function initWishlistInteractions() {
     });
   });
 
-  // Add to bag buttons
   document.querySelectorAll('.wish-add-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
-
       const origText = btn.innerHTML;
       btn.innerHTML = '<span class="material-symbols-outlined" style="font-size:0.95rem">check</span> Added';
       btn.style.background = 'rgba(122,158,126,0.15)';
@@ -424,7 +409,7 @@ function initProfileCardParallax() {
 
   card.addEventListener('mousemove', (e) => {
     const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;   // -0.5 → 0.5
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
 
     const rotX = (-y * 6).toFixed(2);
@@ -441,10 +426,9 @@ function initProfileCardParallax() {
 }
 
 // ──────────────────────────────────────────────
-// 12. MICRO FEEDBACK — Floating toast util
+// 12. MICRO FEEDBACK
 // ──────────────────────────────────────────────
 function showMicroFeedback(message) {
-  // Remove existing
   const existing = document.querySelector('.micro-toast');
   if (existing) existing.remove();
 
@@ -492,6 +476,8 @@ function showMicroFeedback(message) {
 // 13. SMOOTH CURSOR DOT (luxury touch)
 // ──────────────────────────────────────────────
 (function initCursor() {
+  if (window.matchMedia('(max-width: 900px)').matches) return;
+
   const dot = document.createElement('div');
   Object.assign(dot.style, {
     position: 'fixed',
@@ -523,15 +509,12 @@ function showMicroFeedback(message) {
   });
   document.body.appendChild(ring);
 
-  let mx = 0, my = 0, rx = 0, ry = 0;
-
   document.addEventListener('mousemove', (e) => {
-    mx = e.clientX; my = e.clientY;
+    const mx = e.clientX, my = e.clientY;
     dot.style.opacity = '1';
     ring.style.opacity = '1';
     dot.style.left = mx + 'px';
     dot.style.top = my + 'px';
-
     requestAnimationFrame(() => {
       ring.style.left = mx + 'px';
       ring.style.top = my + 'px';
@@ -543,7 +526,6 @@ function showMicroFeedback(message) {
     ring.style.opacity = '0';
   });
 
-  // Expand on interactive elements
   document.querySelectorAll('a, button, input, label').forEach((el) => {
     el.addEventListener('mouseenter', () => {
       dot.style.transform = 'translate(-50%, -50%) scale(2.5)';
@@ -559,3 +541,257 @@ function showMicroFeedback(message) {
     });
   });
 })();
+
+/* ════════════════════════════════════════════════════
+   ✦ NEW ENHANCEMENTS BELOW — additive only
+   ════════════════════════════════════════════════════ */
+
+// ──────────────────────────────────────────────
+// 14. SCROLL PROGRESS BAR (top edge)
+// ──────────────────────────────────────────────
+function initScrollProgressBar() {
+  const fill = document.getElementById('scrollProgressFill');
+  if (!fill) return;
+
+  let ticking = false;
+  function update() {
+    const docH = document.body.scrollHeight - window.innerHeight;
+    const progress = docH > 0 ? Math.min(1, window.scrollY / docH) : 0;
+    fill.style.width = (progress * 100) + '%';
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+  update();
+}
+
+// ──────────────────────────────────────────────
+// 15. ✦ THE STYLE MOOD — scroll-triggered companion
+//     Tracks scroll position smoothly · changes thumbnail
+//     based on which section is visible
+// ──────────────────────────────────────────────
+function initStyleMood() {
+  const mood = {
+    el:        document.getElementById('styleMood'),
+    progress:  document.getElementById('moodProgress'),
+    dot:       document.getElementById('moodDot'),
+    step:      document.getElementById('moodStep'),
+    label:     document.getElementById('moodLabel'),
+    tag:       document.getElementById('moodTag'),
+    imgs:      document.querySelectorAll('.mood-img'),
+    current:   -1,
+  };
+  if (!mood.el) return;
+
+  // Map sections → mood metadata
+  const moodMap = [
+    { sectionId: 'information', step: '01 / 05', label: 'Personal',    tag: 'Your dashboard' },
+    { sectionId: 'update',      step: '02 / 05', label: 'Edit',        tag: 'Refine your details' },
+    { sectionId: 'orders',      step: '03 / 05', label: 'History',     tag: 'What you wore' },
+    { sectionId: 'wishlist',    step: '04 / 05', label: 'Saved',       tag: 'Coveted pieces' },
+    { sectionId: 'activity',    step: '05 / 05', label: 'Log',         tag: 'Your journey' },
+  ];
+
+  function setMoodIndex(idx) {
+    if (idx === mood.current) return;
+    mood.current = idx;
+
+    // Cross-fade thumbnail
+    mood.imgs.forEach((img) => {
+      img.classList.toggle('active', parseInt(img.dataset.mood) === idx);
+    });
+
+    // Soft swap of the meta text
+    const m = moodMap[idx];
+    if (!m) return;
+    mood.label.style.opacity = '0';
+    mood.label.style.transform = 'translateY(8px)';
+    setTimeout(() => {
+      mood.step.textContent = m.step;
+      mood.label.textContent = m.label;
+      mood.tag.textContent = m.tag;
+      mood.label.style.opacity = '1';
+      mood.label.style.transform = 'translateY(0)';
+    }, 220);
+  }
+
+  // Scroll loop — buttery smooth
+  let raf;
+  function loop() {
+    const scrollY = window.scrollY;
+    const docH = document.body.scrollHeight - window.innerHeight;
+    const progress = docH > 0 ? Math.max(0, Math.min(1, scrollY / docH)) : 0;
+
+    // Visibility — show after the hero header, hide near footer
+    const header = document.querySelector('.page-header');
+    const headerH = header ? header.offsetHeight * 0.7 : 400;
+    const footer = document.querySelector('.profile-footer');
+    const footerTop = footer ? footer.offsetTop - window.innerHeight + 100 : Infinity;
+    const visible = scrollY > headerH && scrollY < footerTop;
+    mood.el.classList.toggle('visible', visible);
+
+    // Progress line + dot
+    mood.progress.style.height = (progress * 100) + '%';
+    mood.dot.style.top = (progress * 100) + '%';
+
+    // Determine which section is most in view — switch the thumbnail
+    let activeIdx = 0;
+    let bestRatio = -1;
+    moodMap.forEach((m, i) => {
+      const sec = document.getElementById(m.sectionId);
+      if (!sec) return;
+      const rect = sec.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // how much of section is visible (capped 0–1)
+      const visibleH = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+      const ratio = visibleH / vh;
+      // bias toward sections whose top is past 30% of viewport
+      const adjusted = ratio + (rect.top < vh * 0.4 ? 0.05 : 0);
+      if (adjusted > bestRatio) { bestRatio = adjusted; activeIdx = i; }
+    });
+    setMoodIndex(activeIdx);
+
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+}
+
+// ──────────────────────────────────────────────
+// 16. PARALLAX ORBS — drift on scroll
+// ──────────────────────────────────────────────
+function initParallaxOrbs() {
+  const orbs = document.querySelectorAll('[data-speed]');
+  if (!orbs.length) return;
+
+  let ticking = false;
+  function update() {
+    const scrollY = window.scrollY;
+    orbs.forEach((orb) => {
+      const speed = parseFloat(orb.dataset.speed) || 0;
+      // We add to existing CSS animation transform via translate3d on a ::before would be cleaner,
+      // but plain transform override is fine since the keyframes still run via the orbDrift animations.
+      orb.style.translate = `0 ${scrollY * speed}px`;
+    });
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+}
+
+// ──────────────────────────────────────────────
+// 17. HEADER PARALLAX — big "PROFILE" text drifts
+// ──────────────────────────────────────────────
+function initHeaderParallax() {
+  const txt = document.querySelector('[data-parallax-text]');
+  if (!txt) return;
+
+  let ticking = false;
+  function update() {
+    const scrollY = window.scrollY;
+    // Drift left as user scrolls down
+    const drift = scrollY * 0.18;
+    txt.style.transform = `translate(calc(-50% - ${drift}px), -40%)`;
+    // Subtly fade
+    const op = Math.max(0, 0.07 - scrollY * 0.00005);
+    txt.style.color = `rgba(201, 169, 110, ${op.toFixed(3)})`;
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true });
+  update();
+}
+
+// ──────────────────────────────────────────────
+// 18. STAT COUNTERS — animate 0 → target on reveal
+// ──────────────────────────────────────────────
+function initStatCounters() {
+  const nums = document.querySelectorAll('[data-counter]');
+  if (!nums.length) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.counter) || 0;
+      const duration = 1400;
+      const start = performance.now();
+
+      function tick(now) {
+        const t = Math.min(1, (now - start) / duration);
+        // ease-out cubic
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(eased * target).toString();
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+
+  nums.forEach((n) => obs.observe(n));
+}
+
+// ──────────────────────────────────────────────
+// 19. TIER BAR — fill on reveal
+// ──────────────────────────────────────────────
+function initTierBar() {
+  const fill = document.querySelector('.tier-bar-fill');
+  if (!fill) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      setTimeout(() => fill.classList.add('fill'), 200);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  obs.observe(fill);
+}
+
+// ──────────────────────────────────────────────
+// 20. ACTIVITY TIMELINE — draw the gold line
+// ──────────────────────────────────────────────
+function initActivityTimeline() {
+  const fill = document.querySelector('.activity-timeline-fill');
+  const card = document.querySelector('.activity-card');
+  if (!fill || !card) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      // Fill to 100% as rows reveal
+      setTimeout(() => { fill.style.height = '100%'; }, 400);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.2 });
+  obs.observe(card);
+}
+
+// ──────────────────────────────────────────────
+// 21. ORDER CARD TILT — subtle 3D on hover
+// ──────────────────────────────────────────────
+function initOrderTilt() {
+  const cards = document.querySelectorAll('.tilt-card');
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      const rotX = (-y * 3).toFixed(2);
+      const rotY = (x * 3).toFixed(2);
+      card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateX(6px)`;
+      card.style.transition = 'transform 0.15s ease';
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.transition = 'transform 0.5s cubic-bezier(0.16,1,0.3,1)';
+    });
+  });
+}

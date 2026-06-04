@@ -56,11 +56,11 @@ async function getUserData() {
 //}
 
 
-async function UpdateProfile() {
+async function saveChanges() {
     document.getElementById("ofqVeil").classList.remove("is-gone");
     const fullName = document.getElementById("fullName").value;
     const crntPassword = document.getElementById("currentPassword").value;
-    const  newPassword = document.getElementById("newpassword").value;
+    const  newPassword = document.getElementById("newPassword").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
 
