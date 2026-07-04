@@ -38,6 +38,7 @@
 
 
 var modelList = [];
+var brandList = [];
 
 async function loadProductData() {
     const response = await fetch("loadProductData");
@@ -48,8 +49,10 @@ async function loadProductData() {
         if (json.status) {
             loadSelect("brand", json.brandList, "name");
             loadSelect("pCategory", json.categoryList, "name");
-
+            loadSelect("pBadge", json.conditionList, "name");
+            loadSelect("colors", json.colorList, "name");
             modelList = json.modelList || [];
+            brandList = json.brandList || [];
         }
     }
 }
@@ -74,14 +77,21 @@ function loadModels() {
     modelSelect.innerHTML = `<option value="">Select</option>`;
 
     modelList
-        .filter(item => String(item.brand.id) === String(brandId))
-        .forEach(item => {
-            const option = document.createElement("option");
-            option.value = item.id;
-            option.textContent = item.name;
-            modelSelect.appendChild(option);
-        });
+            .filter(item => String(item.brand.id) === String(brandId))
+            .forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.id;
+                option.textContent = item.name;
+                modelSelect.appendChild(option);
+            });
 }
+
+
+
+
+
+
+
 //var modelList;
 //async function loadProductData(){
 //    const response  = await fetch("loadProductData");

@@ -165,7 +165,7 @@
                             <div class="uploads-grid">
                                 <div class="uploader is-main" id="uploader-main" data-slot="main">
                                     <span class="uploader-tag">Main</span>
-                                    <input type="file" accept="image/*" onchange="handleFileUpload('main', this)" aria-label="Upload main image"/>
+                                    <input type="file" accept="image/*" id="img1" onchange="handleFileUpload('main', this)" aria-label="Upload main image"/>
                                     <div class="uploader-content">
                                         <div class="uploader-icon">
                                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -181,7 +181,7 @@
 
                                 <div class="uploader" id="uploader-alt1" data-slot="alt1">
                                     <span class="uploader-tag">Alt I</span>
-                                    <input type="file" accept="image/*" onchange="handleFileUpload('alt1', this)" aria-label="Upload alt image 1"/>
+                                    <input type="file" accept="image/*" id="img2"onchange="handleFileUpload('alt1', this)" aria-label="Upload alt image 1"/>
                                     <div class="uploader-content">
                                         <div class="uploader-icon">
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -196,7 +196,7 @@
 
                                 <div class="uploader" id="uploader-alt2" data-slot="alt2">
                                     <span class="uploader-tag">Alt II</span>
-                                    <input type="file" accept="image/*" onchange="handleFileUpload('alt2', this)" aria-label="Upload alt image 2"/>
+                                    <input type="file" accept="image/*" id="img3" onchange="handleFileUpload('alt2', this)" aria-label="Upload alt image 2"/>
                                     <div class="uploader-content">
                                         <div class="uploader-icon">
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -225,6 +225,14 @@
                                     <label for="pName">Product Name <span class="req">*</span></label>
                                     <div class="input-wrap"><input type="text" id="pName" placeholder="Midnight Linen Jacket"/></div>
                                 </div>
+
+                                <div class="form-group">
+                                    <label for="pName">Product Description <span class="req">*</span></label>
+                                    <div class="input-wrap"><input type="text" id="Description" placeholder="Description"/></div>
+                                </div>
+
+
+
                                 <div class="form-group">
                                     <label for="pPrice">Price · USD <span class="req">*</span></label>
                                     <div class="input-wrap"><input type="number" id="pPrice" placeholder="249" min="1"/></div>
@@ -232,7 +240,7 @@
                                 <div class="form-group">
                                     <label for="pCategory">Category <span class="req">*</span></label>
                                     <div class="input-wrap">
-                                        <select id="pCategory">
+                                        <select id="pCategory" onchange="loadBrands();">
                                             <option value="">Select category</option>
 
                                         </select>
@@ -264,9 +272,7 @@
                                     <div class="input-wrap">
                                         <select id="pBadge">
                                             <option value="">No badge</option>
-                                            <option value="New">New</option>
-                                            <option value="Sale">Sale</option>
-                                            <option value="Limited">Limited</option>
+
                                         </select>
                                     </div>
                                 </div>
@@ -282,20 +288,44 @@
                             <p class="section-desc">Pick the colors carried in this piece, then set how many are in the back room.</p>
                         </div>
                         <div class="form-body">
-                            <div class="form-group full">
+                            <!--                            <div class="form-group full">
+                                                            <label>Available Colors <span class="req">*</span></label>
+                                                             CUSTOM COMBO BOX 
+                                                            <div class="combo" id="colorCombo">
+                                                                <div class="combo-field" id="colorComboField" onclick="toggleCombo(event)">
+                                                                    <span class="combo-placeholder">Click to choose colors…</span>
+                                                                     chips inserted by JS 
+                                                                </div>
+                                                                <div class="combo-menu" id="colorComboMenu">
+                                                                     options inserted by JS 
+                                                                </div>
+                                                            </div>
+                                                        </div>-->
+<!--                            <div class="form-group full">
                                 <label>Available Colors <span class="req">*</span></label>
-                                <!-- CUSTOM COMBO BOX -->
+
                                 <div class="combo" id="colorCombo">
                                     <div class="combo-field" id="colorComboField" onclick="toggleCombo(event)">
                                         <span class="combo-placeholder">Click to choose colors…</span>
-                                        <!-- chips inserted by JS -->
+                                         chips inserted by JS 
                                     </div>
+
                                     <div class="combo-menu" id="colorComboMenu">
-                                        <!-- options inserted by JS -->
+                                         options inserted by JS 
                                     </div>
                                 </div>
-                            </div>
 
+                                <input type="hidden" id="selectedColorIds" name="selectedColorIds">
+                            </div>-->
+  
+                                    <label for="brand">Brand <span class="req">*</span></label>
+
+                                    <div class="input-wrap">
+                                        <select id="colors">
+                                            <option value="0">Select</option>
+                                        </select>
+                                    </div>
+                               
                             <div class="form-group full">
                                 <label for="qtyInput">Quantity in Stock</label>
                                 <div class="qty-block">
@@ -314,7 +344,7 @@
                     </div>
 
                     <div class="submit-row reveal">
-                        <button class="btn-submit" onclick="addProduct()">
+                        <button type="submit"  class="btn-submit" onclick="addProduct();">
                             Add Product <span class="arrow">→</span>
                         </button>
                         <button class="btn-reset" onclick="resetForm()">Clear form</button>
@@ -378,5 +408,7 @@
 
         <script src="assets/Font End/js/admin.js"></script>
         <script src="assets/Back End/product-listening.js"></script>
+        <script src="assets/Back End/productAdd.js"></script>
+
     </body>
 </html>

@@ -9,21 +9,34 @@ const DEFAULT_PRODUCTS = [
 ];
 
 const BRANDS = ["Outfique", "Gucci", "Prada", "Versace", "Dior", "Chanel", "Burberry", "Louis Vuitton", "Saint Laurent", "Balenciaga", "Tom Ford", "Hermès", "Other"];
-
-const COLORS = [
-  { name:"Black",     hex:"#1a1a1a", light:0 },
-  { name:"Charcoal",  hex:"#3a3a3a", light:0 },
-  { name:"Grey",      hex:"#9b9b9b", light:0 },
-  { name:"White",     hex:"#ffffff", light:1 },
-  { name:"Cream",     hex:"#f5f0e8", light:1 },
-  { name:"Beige",     hex:"#d6c9af", light:1 },
-  { name:"Camel",     hex:"#c19a6b", light:0 },
-  { name:"Brown",     hex:"#5a3825", light:0 },
-  { name:"Burgundy",  hex:"#800020", light:0 },
-  { name:"Navy",      hex:"#1a2a44", light:0 },
-  { name:"Olive",     hex:"#5b6336", light:0 },
-  { name:"Gold",      hex:"#c9a84c", light:0 },
-];
+//const COLORS = [
+//  { id:1, name:"Black",     hex:"#1a1a1a", light:0 },
+//  { id:2, name:"Charcoal",  hex:"#3a3a3a", light:0 },
+//  { id:3, name:"Grey",      hex:"#9b9b9b", light:0 },
+//  { id:4, name:"White",     hex:"#ffffff", light:1 },
+//  { id:5, name:"Cream",     hex:"#f5f0e8", light:1 },
+//  { id:6, name:"Beige",     hex:"#d6c9af", light:1 },
+//  { id:7, name:"Camel",     hex:"#c19a6b", light:0 },
+//  { id:8, name:"Brown",     hex:"#5a3825", light:0 },
+//  { id:9, name:"Burgundy",  hex:"#800020", light:0 },
+//  { id:10, name:"Navy",     hex:"#1a2a44", light:0 },
+//  { id:11, name:"Olive",    hex:"#5b6336", light:0 },
+//  { id:12, name:"Gold",     hex:"#c9a84c", light:0 },
+//];
+//const COLORS = [
+//  { name:"Black",     hex:"#1a1a1a", light:0 },
+//  { name:"Charcoal",  hex:"#3a3a3a", light:0 },
+//  { name:"Grey",      hex:"#9b9b9b", light:0 },
+//  { name:"White",     hex:"#ffffff", light:1 },
+//  { name:"Cream",     hex:"#f5f0e8", light:1 },
+//  { name:"Beige",     hex:"#d6c9af", light:1 },
+//  { name:"Camel",     hex:"#c19a6b", light:0 },
+//  { name:"Brown",     hex:"#5a3825", light:0 },
+//  { name:"Burgundy",  hex:"#800020", light:0 },
+//  { name:"Navy",      hex:"#1a2a44", light:0 },
+//  { name:"Olive",     hex:"#5b6336", light:0 },
+//  { name:"Gold",      hex:"#c9a84c", light:0 },
+//];
 
 /* ──────────────── STORAGE ──────────────── */
 function initProducts() {
@@ -171,71 +184,6 @@ function filterProducts(val) {
 
 
 /* ──────────────── CUSTOM COMBO BOX (Colors) ──────────────── */
-let selectedColors = [];
-
-function renderColorOptions() {
-  const menu = document.getElementById('colorComboMenu');
-  menu.innerHTML = COLORS.map(c => `
-    <div class="combo-option ${selectedColors.includes(c.hex) ? 'selected' : ''}"
-         data-hex="${c.hex}"
-         onclick="pickColor('${c.hex}', event)">
-      <span class="combo-option-dot" style="background:${c.hex}"></span>
-      <span class="combo-option-name">${c.name}</span>
-      <span class="combo-option-check">${selectedColors.includes(c.hex) ? '✓' : ''}</span>
-    </div>
-  `).join('');
-}
-
-function paintColorChips() {
-  const field = document.getElementById('colorComboField');
-  const combo = document.getElementById('colorCombo');
-  // Remove any existing chips
-  field.querySelectorAll('.chip').forEach(el => el.remove());
-  // Append chips
-  selectedColors.forEach(hex => {
-    const colorObj = COLORS.find(c => c.hex === hex) || { name: hex, hex };
-    const chip = document.createElement('span');
-    chip.className = 'chip';
-    chip.innerHTML = `
-      <span class="chip-dot" style="background:${hex}"></span>
-      <span>${colorObj.name}</span>
-      <button type="button" class="chip-x" aria-label="Remove">×</button>
-    `;
-    chip.querySelector('.chip-x').addEventListener('click', (e) => {
-      e.stopPropagation();
-      removeColor(hex);
-    });
-    field.insertBefore(chip, field.querySelector('.combo-placeholder'));
-  });
-  // Toggle has-selection class
-  if (selectedColors.length) combo.classList.add('has-selection');
-  else combo.classList.remove('has-selection');
-}
-
-function pickColor(hex, e) {
-  if (e) e.stopPropagation();
-  if (selectedColors.includes(hex)) {
-    selectedColors = selectedColors.filter(c => c !== hex);
-  } else {
-    selectedColors.push(hex);
-  }
-  renderColorOptions();
-  paintColorChips();
-}
-
-function removeColor(hex) {
-  selectedColors = selectedColors.filter(c => c !== hex);
-  renderColorOptions();
-  paintColorChips();
-}
-
-function toggleCombo(e) {
-  e.stopPropagation();
-  document.getElementById('colorCombo').classList.toggle('open');
-}
-function closeCombo() {
-  document.getElementById('colorCombo').classList.remove('open');
-}
 
 /* ──────────────── QUANTITY ──────────────── */
 function setQty(v) {
@@ -436,8 +384,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initProducts();
 
-  renderColorOptions();
-  paintColorChips();
+ 
+
   setupDragAndDrop();
   setQty(1);
 

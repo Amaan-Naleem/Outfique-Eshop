@@ -12,6 +12,7 @@ import hibernate.Category;
 import hibernate.Color;
 import hibernate.Condition;
 import hibernate.Model;
+import hibernate.Size;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
@@ -30,13 +31,13 @@ import org.hibernate.SessionFactory;
  */
 @WebServlet(name = "loadProductData", urlPatterns = {"/loadProductData"})
 public class loadProductData extends HttpServlet {
-
+    
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+        
         JsonObject responseObject = new JsonObject();
         responseObject.addProperty("status", false);
-
+        
         SessionFactory sf = HibernateUtil.getSessionFactory();
         Session s = sf.openSession();
 
@@ -65,18 +66,22 @@ public class loadProductData extends HttpServlet {
         List<Category> categoryList = c5.list();
         //get category
 
+        //get size
+        Criteria c6 = s.createCriteria(Size.class);
+        List<Size> sizeList = c6.list();
+        //get size
         Gson gson = new Gson();
-
+        
         responseObject.addProperty("status", true);
-
+        
         responseObject.add("brandList", gson.toJsonTree(brandList));
         responseObject.add("categoryList", gson.toJsonTree(categoryList));
         responseObject.add("modelList", gson.toJsonTree(modelList));
         responseObject.add("colorList", gson.toJsonTree(colorList));
         responseObject.add("conditionList", gson.toJsonTree(conditionList));
-
+        responseObject.add("sizeList", gson.toJsonTree(sizeList));
         response.setContentType("application/json");
         response.getWriter().write(gson.toJson(responseObject));
     }
-
+    
 }
