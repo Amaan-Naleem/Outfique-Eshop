@@ -1,4 +1,3 @@
-
 const DEFAULT_PRODUCTS = [
   { id:1, name:"Obsidian Blazer",   price:289, category:"Women",      image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80", badge:"New",     type:"default", brand:"Outfique",   model:"Tailored",         colors:["#1a1a1a"], quantity:14 },
   { id:2, name:"Ivory Silk Blouse", price:165, category:"Women",      image:"https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=500&q=80", badge:"Sale",    type:"default", brand:"Outfique",   model:"Classic Cut",      colors:["#f5f0e8"], quantity:22 },
@@ -9,34 +8,6 @@ const DEFAULT_PRODUCTS = [
 ];
 
 const BRANDS = ["Outfique", "Gucci", "Prada", "Versace", "Dior", "Chanel", "Burberry", "Louis Vuitton", "Saint Laurent", "Balenciaga", "Tom Ford", "Hermès", "Other"];
-//const COLORS = [
-//  { id:1, name:"Black",     hex:"#1a1a1a", light:0 },
-//  { id:2, name:"Charcoal",  hex:"#3a3a3a", light:0 },
-//  { id:3, name:"Grey",      hex:"#9b9b9b", light:0 },
-//  { id:4, name:"White",     hex:"#ffffff", light:1 },
-//  { id:5, name:"Cream",     hex:"#f5f0e8", light:1 },
-//  { id:6, name:"Beige",     hex:"#d6c9af", light:1 },
-//  { id:7, name:"Camel",     hex:"#c19a6b", light:0 },
-//  { id:8, name:"Brown",     hex:"#5a3825", light:0 },
-//  { id:9, name:"Burgundy",  hex:"#800020", light:0 },
-//  { id:10, name:"Navy",     hex:"#1a2a44", light:0 },
-//  { id:11, name:"Olive",    hex:"#5b6336", light:0 },
-//  { id:12, name:"Gold",     hex:"#c9a84c", light:0 },
-//];
-//const COLORS = [
-//  { name:"Black",     hex:"#1a1a1a", light:0 },
-//  { name:"Charcoal",  hex:"#3a3a3a", light:0 },
-//  { name:"Grey",      hex:"#9b9b9b", light:0 },
-//  { name:"White",     hex:"#ffffff", light:1 },
-//  { name:"Cream",     hex:"#f5f0e8", light:1 },
-//  { name:"Beige",     hex:"#d6c9af", light:1 },
-//  { name:"Camel",     hex:"#c19a6b", light:0 },
-//  { name:"Brown",     hex:"#5a3825", light:0 },
-//  { name:"Burgundy",  hex:"#800020", light:0 },
-//  { name:"Navy",      hex:"#1a2a44", light:0 },
-//  { name:"Olive",     hex:"#5b6336", light:0 },
-//  { name:"Gold",      hex:"#c9a84c", light:0 },
-//];
 
 /* ──────────────── STORAGE ──────────────── */
 function initProducts() {
@@ -180,11 +151,6 @@ function filterProducts(val) {
   renderTable(getAllProducts());
 }
 
-/* ──────────────── BRAND DROPDOWN ──────────────── */
-
-
-/* ──────────────── CUSTOM COMBO BOX (Colors) ──────────────── */
-
 /* ──────────────── QUANTITY ──────────────── */
 function setQty(v) {
   const n = Math.max(0, Math.min(9999, parseInt(v, 10) || 0));
@@ -196,9 +162,23 @@ function onQtyInput() {
   highlightQtyChip(n);
 }
 function highlightQtyChip(n) {
-  document.querySelectorAll('.qty-chip').forEach(chip => {
+  document.querySelectorAll('.qty-chip:not(.size-chip)').forEach(chip => {
     chip.classList.toggle('active', parseInt(chip.textContent, 10) === n);
   });
+}
+
+/* ──────────────── SIZES ──────────────── */
+let selectedSizes = [];
+
+function updateSizeInput() {
+  const si = document.getElementById('sizeInput');
+  if (si) si.value = selectedSizes.join(', ');
+}
+
+function resetSizes() {
+  selectedSizes = [];
+  document.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+  updateSizeInput();
 }
 
 /* ──────────────── IMAGE UPLOADERS ──────────────── */
@@ -259,50 +239,20 @@ function setupDragAndDrop() {
   });
 }
 
-/* ──────────────── ADD PRODUCT ──────────────── */
-function addProduct() {
-  const name = document.getElementById('pName').value.trim();
-  const price = document.getElementById('pPrice').value.trim();
-  const category = document.getElementById('pCategory').value;
-  const brand = document.getElementById('pBrand').value;
-  const model = document.getElementById('pModel').value.trim();
-  const badge = document.getElementById('pBadge').value;
-  const quantity = parseInt(document.getElementById('qtyInput').value, 10) || 0;
-
-  if (!name)                                            { showToast('⚠ Product name is required'); return; }
-  if (!price || isNaN(price) || Number(price) <= 0)    { showToast('⚠ Enter a valid price');       return; }
-  if (!category)                                        { showToast('⚠ Please select a category'); return; }
-  if (!brand)                                           { showToast('⚠ Please select a brand');    return; }
-  if (!uploadedImages.main)                             { showToast('⚠ Main image is required');   return; }
-  if (!selectedColors.length)                           { showToast('⚠ Pick at least one color');  return; }
-
-  const all = getAllProducts();
-  all.push({
-    id: Date.now(),
-    name, price: Number(price), category, brand, model, badge,
-    image: uploadedImages.main,
-    altImages: [uploadedImages.alt1, uploadedImages.alt2].filter(Boolean),
-    colors: [...selectedColors],
-    quantity
-  });
-  saveProducts(all);
-
-  showToast('✓ Product added');
-  document.getElementById('formSuccess').classList.add('show');
-  setTimeout(() => document.getElementById('formSuccess').classList.remove('show'), 3500);
-  updateCount();
-  resetForm();
-}
-
+/* ──────────────── RESET FORM ──────────────── */
 function resetForm() {
-  ['pName', 'pPrice', 'pModel'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('pCategory').value = '';
-  document.getElementById('pBrand').value = '';
-  document.getElementById('pBadge').value = '';
+  ['pName', 'pPrice'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  const desc = document.getElementById('Description');
+  if (desc) desc.value = '';
+  ['pCategory', 'brand', 'model', 'colors', 'pBadge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.selectedIndex = 0;
+  });
   ['main', 'alt1', 'alt2'].forEach(s => clearUploader(s));
-  selectedColors = [];
-  renderColorOptions();
-  paintColorChips();
+  resetSizes();
   setQty(1);
 }
 
@@ -384,8 +334,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initProducts();
 
- 
-
   setupDragAndDrop();
   setQty(1);
 
@@ -410,14 +358,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.id === 'deleteConfirmModal') closeDeleteModal();
   });
 
-  // Close color combo on outside click
-  document.addEventListener('click', e => {
-    const combo = document.getElementById('colorCombo');
-    if (combo && !combo.contains(e.target)) closeCombo();
+  // ESC closes modal
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeDeleteModal();
   });
 
-  // ESC closes modal & combo
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeDeleteModal(); closeCombo(); }
+  // Size chip toggle → fills sizeInput like the quantity input
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.size-chip');
+    if (!btn) return;
+    const size = btn.dataset.size;
+    const i = selectedSizes.indexOf(size);
+    if (i > -1) {
+      selectedSizes.splice(i, 1);
+      btn.classList.remove('active');
+    } else {
+      selectedSizes.push(size);
+      btn.classList.add('active');
+    }
+    updateSizeInput();
   });
 });

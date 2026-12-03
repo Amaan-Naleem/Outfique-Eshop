@@ -9,11 +9,11 @@ async function loadData() {
                 console.log(json);
 
                 //single product images
-                document.getElementById("mainImage").src = "product-images/" + json.product.id + "/Front View.jpg";
-                document.getElementById("thumbImg1").src = "product-images/" + json.product.id + "/Front View.jpg";
-                document.getElementById("thumbImg2").src = "product-images/" + json.product.id + "/Back View.jpg";
-                document.getElementById("thumbImg3").src = "product-images/" + json.product.id + "/Folded View.jpg";
-                document.getElementById("thumbImg3").src = "product-images/" + json.product.id + "/Folded View.jpg";
+                document.getElementById("mainImage").src = "product-images/" + json.product.id + "/Front View.png";
+                document.getElementById("thumbImg1").src = "product-images/" + json.product.id + "/Front View.png";
+                document.getElementById("thumbImg2").src = "product-images/" + json.product.id + "/Back View.png";
+                document.getElementById("thumbImg3").src = "product-images/" + json.product.id + "/Folded View.png";
+                document.getElementById("thumbImg3").src = "product-images/" + json.product.id + "/Folded View.png";
                 //single product images
                 document.getElementById("sizeOptions").innerHTML = json.product.size.name;
 
@@ -81,7 +81,7 @@ async function loadData() {
                 json.productList.forEach((p, i) => {
                     similer_product_main.innerHTML +=
                             `<article class="card reveal in" style="--i:${i}" onclick="window.location='single-product.html?id=${p.id}'">
-                                <div class="card__media"><img src="product-images/${p.id}/Front View.jpg" alt="${p.name}"></div>
+                                <div class="card__media"><img src="product-images/${p.id}/Front View.png" alt="${p.name}"></div>
                                 <div class="card__body"><h3>${p.name}</h3><p class="card__price">$${new Intl.NumberFormat("en-us", {minimumFractionDigits: 2}).format(p.price)}</p></div>
                             </article>`;
                 });

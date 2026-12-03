@@ -17,10 +17,11 @@
         <mapping class ="hibernate.Model"/>
         <mapping class ="hibernate.Color"/>
         <mapping class ="hibernate.Condition"/>
+          <mapping class ="hibernate.Qualty"/>
             <mapping class ="hibernate.Category"/>
                         <mapping class ="hibernate.Status"/>
-                                                <mapping class ="hibernate.Qualty"/>
                                                                                                 <mapping class ="hibernate.Product"/>
+                                                                                                
                                                                                                                                                                                                 <mapping class ="hibernate.Size"/>
 
 

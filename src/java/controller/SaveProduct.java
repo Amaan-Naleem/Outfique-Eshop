@@ -4,14 +4,39 @@
  */
 package controller;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import hibernate.Brand;
+import hibernate.Category;
+import hibernate.Color;
+import hibernate.Condition;
+import hibernate.HibernateUtil;
+import hibernate.Model;
+import hibernate.Product;
+import hibernate.Size;
+import hibernate.Status;
+
+import hibernate.User;
+import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import static java.lang.Integer.parseInt;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.util.Date;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.Part;
+import model.Util;
+import org.hibernate.Criteria;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.hibernate.criterion.Restrictions;
 
 /**
  *
@@ -23,32 +48,156 @@ public class SaveProduct extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        Gson gson = new Gson();
+        JsonObject responseObject = new JsonObject();
+        responseObject.addProperty("status", false);
+
         String brandId = request.getParameter("brandId");
         String modelId = request.getParameter("modelId");
         String title = request.getParameter("title");
         String price = request.getParameter("price");
         String categoryId = request.getParameter("categoryId");
         String description = request.getParameter("description");
-        String condition = request.getParameter("condition");
+        String conditionId = request.getParameter("condition");
         String colorId = request.getParameter("colorId");
         String qty = request.getParameter("qty");
-         
-        
-        
-//        System.out.println(brandId);      
-//        System.out.println(modelId);
-//        System.out.println(title);
-//        System.out.println(categoryId);
-//        System.out.println(price);
-//        System.out.println(description);
-//        System.out.println(condition);
-//        System.out.println(colorId);
-//        System.out.println(qty);
+        String sizeId = request.getParameter("sizeId");
+        String statusId = request.getParameter("status");
 
-        
+        Part part1 = request.getPart("image1");
+        Part part2 = request.getPart("image2");
+        Part part3 = request.getPart("image3");
 
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        try {
+            if (request.getSession().getAttribute("user") == null) {
+                responseObject.addProperty("message", "please sign in !");
+            } else if (title == null || title.trim().isEmpty()) {
+                responseObject.addProperty("message", "Please enter a product name !");
+            } else if (title.length() > 45) {
+                responseObject.addProperty("message", "Name too long (max 45) !");
+            } else if (description == null || description.trim().isEmpty()) {
+                responseObject.addProperty("message", "Please enter a description !");
+            } else if (description.length() > 200) {
+                responseObject.addProperty("message", "Description too long (max 200) !");
+            } else if (price == null || !price.matches("^\\d+(\\.\\d+)?$") || Double.parseDouble(price) <= 0) {
+                responseObject.addProperty("message", "Invalid price !");
+            } else if (categoryId == null || !Util.isInteger(categoryId)) {
+                responseObject.addProperty("message", "Please select a category !");
+            } else if (brandId == null || !Util.isInteger(brandId) || Integer.parseInt(brandId) == 0) {
+                responseObject.addProperty("message", "Please select a brand !");
+            } else if (modelId == null || !Util.isInteger(modelId) || Integer.parseInt(modelId) == 0) {
+                responseObject.addProperty("message", "Please select a model !");
+            } else if (conditionId == null || !Util.isInteger(conditionId)) {
+                responseObject.addProperty("message", "Please select a badge !");
+            } else if (colorId == null || !Util.isInteger(colorId)) {
+                responseObject.addProperty("message", "Please select a color !");
+            } else if (sizeId == null || !Util.isInteger(sizeId)) {
+                responseObject.addProperty("message", "Please select a size !");
+            } else if (statusId == null || !Util.isInteger(statusId)) {
+                responseObject.addProperty("message", "Please select a status !");
+            } else if (qty == null || !Util.isInteger(qty)) {
+                responseObject.addProperty("message", "Invalid quantity !");
+            } else if (part1.getSubmittedFileName() == null) {
+                responseObject.addProperty("message", "Product Image one is required!");
 
+            } else if (part2.getSubmittedFileName() == null) {
+                responseObject.addProperty("message", "Product Image two is required!");
+            } else if (part3.getSubmittedFileName() == null) {
+                responseObject.addProperty("message", "Product Image three  is required!");
+            } else {
 
+                Brand brand = (Brand) s.get(Brand.class, Integer.valueOf(brandId));
+                if (brand == null) {
+                    responseObject.addProperty("message", "Please select a valid Brand Name !");
+                } else {
+
+                    Model model = (Model) s.get(Model.class, Integer.parseInt(modelId));
+
+                    if (model == null) {
+                        responseObject.addProperty("message", "Please Selct valid Model Name!");
+                    } else {
+                        Category category = (Category) s.get(Category.class, Integer.valueOf(categoryId));
+                        if (category == null) {
+                            responseObject.addProperty("message", "Please Select Category!");
+                        } else {
+                            if (model.getBrand().getIdl() != brand.getIdl()) {
+                                responseObject.addProperty("message", "Please Select A Suitable Model !");
+                            } else {
+                                Size size = (Size) s.get(Size.class, Integer.valueOf(sizeId));
+                                if (size == null) {
+                                    responseObject.addProperty("message", "Please Select Valid Size!");
+                                } else {
+                                    Color color = (Color) s.get(Color.class, Integer.valueOf(colorId));
+                                    if (color == null) {
+                                        responseObject.addProperty("message", "Please Select Color !");
+                                    } else {
+                                        Condition condition = (Condition) s.get(Condition.class, Integer.valueOf(conditionId));
+                                        if (condition == null) {
+                                            responseObject.addProperty("message", "Please select the project condition!");
+                                        } else {
+                                            Status status = (Status) s.get(Status.class, Integer.valueOf(statusId));
+                                            if (status == null) {
+                                                responseObject.addProperty("message", "Please Selct Product Status !");
+                                            } else {
+                                                Product p = new Product();
+                                                p.setModel(model);
+                                                p.setName(title);
+                                                p.setDescription(description);
+                                                p.setColor(color);
+                                                p.setPrice(Double.parseDouble(price));
+                                                p.setQty(qty);
+                                                p.setCategory(category);
+                                                p.setCondition(condition);
+                                                p.setBrand(brand);
+
+                                                User user = (User) request.getSession().getAttribute("user");
+                                                Criteria c1 = s.createCriteria(User.class);
+                                                c1.add(Restrictions.eq("email", user.getEmail()));
+                                                User u1 = (User) c1.uniqueResult();
+                                                p.setUser(user);
+                                                p.setCreated_at(new Date());
+                                                p.setSize(size);
+                                                p.setStatus(status);
+
+                                                Transaction tx = s.beginTransaction();
+                                                int id = (int) s.save(p);
+                                                tx.commit();
+
+                                                String appPath = getServletContext().getRealPath("");
+                                                String newPath = appPath.replace("build\\web", "web\\product-images");
+                                                File productFolder = new File(newPath, String.valueOf(id));
+                                                productFolder.mkdirs();
+
+                                                Files.copy(part1.getInputStream(), new File(productFolder, "Front View.png").toPath(), StandardCopyOption.REPLACE_EXISTING);
+                                                Files.copy(part2.getInputStream(), new File(productFolder, "Back View.png").toPath(), StandardCopyOption.REPLACE_EXISTING);
+                                                Files.copy(part3.getInputStream(), new File(productFolder, "Folded View.png").toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+                                                responseObject.addProperty("status", true);
+                                                responseObject.addProperty("message", "Product added successfully");
+                                            }
+                                        }
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            responseObject.addProperty("status", false);
+            responseObject.addProperty("message", "Server error: " + e.getMessage());
+        } finally {
+            if (s != null) {
+                s.close();
+            }
+        }
+
+        response.setContentType("application/json");
+        response.getWriter().write(gson.toJson(responseObject));
     }
 
 }

@@ -240,7 +240,7 @@
                                 <div class="form-group">
                                     <label for="pCategory">Category <span class="req">*</span></label>
                                     <div class="input-wrap">
-                                        <select id="pCategory" onchange="loadBrands();">
+                                        <select id="pCategory">
                                             <option value="">Select category</option>
 
                                         </select>
@@ -301,31 +301,31 @@
                                                                 </div>
                                                             </div>
                                                         </div>-->
-<!--                            <div class="form-group full">
-                                <label>Available Colors <span class="req">*</span></label>
+                            <!--                            <div class="form-group full">
+                                                            <label>Available Colors <span class="req">*</span></label>
+                            
+                                                            <div class="combo" id="colorCombo">
+                                                                <div class="combo-field" id="colorComboField" onclick="toggleCombo(event)">
+                                                                    <span class="combo-placeholder">Click to choose colors…</span>
+                                                                     chips inserted by JS 
+                                                                </div>
+                            
+                                                                <div class="combo-menu" id="colorComboMenu">
+                                                                     options inserted by JS 
+                                                                </div>
+                                                            </div>
+                            
+                                                            <input type="hidden" id="selectedColorIds" name="selectedColorIds">
+                                                        </div>-->
 
-                                <div class="combo" id="colorCombo">
-                                    <div class="combo-field" id="colorComboField" onclick="toggleCombo(event)">
-                                        <span class="combo-placeholder">Click to choose colors…</span>
-                                         chips inserted by JS 
-                                    </div>
+                            <label for="brand">Color <span class="req">*</span></label>
 
-                                    <div class="combo-menu" id="colorComboMenu">
-                                         options inserted by JS 
-                                    </div>
-                                </div>
+                            <div class="input-wrap">
+                                <select id="colors">
+                                    <option value="0">Select</option>
+                                </select>
+                            </div>
 
-                                <input type="hidden" id="selectedColorIds" name="selectedColorIds">
-                            </div>-->
-  
-                                    <label for="brand">Brand <span class="req">*</span></label>
-
-                                    <div class="input-wrap">
-                                        <select id="colors">
-                                            <option value="0">Select</option>
-                                        </select>
-                                    </div>
-                               
                             <div class="form-group full">
                                 <label for="qtyInput">Quantity in Stock</label>
                                 <div class="qty-block">
@@ -338,6 +338,25 @@
                                         <button type="button" class="qty-chip" onclick="setQty(100)">100</button>
                                         <button type="button" class="qty-chip" onclick="setQty(250)">250</button>
                                     </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group full">
+                                <label for="size">Size <span class="req">*</span></label>
+                                <div class="input-wrap">
+                                    <select id="size">
+                                        <option value="0">Select</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            
+                            <div class="form-group full">
+                                <label for="size">Status <span class="req">*</span></label>
+                                <div class="input-wrap">
+                                    <select id="status">
+                                        <option value="0">Select</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>

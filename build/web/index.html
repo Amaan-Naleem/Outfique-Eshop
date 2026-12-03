@@ -13,6 +13,12 @@
     <link rel="stylesheet" href="assets/Font End/css/index.css" />
   </head>
   <body>
+    <script>
+      if (localStorage.getItem("outfique-theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
+
     <!-- CUSTOM CURSOR -->
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
@@ -89,6 +95,15 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="11" cy="11" r="7" />
             <path d="M21 21l-4.35-4.35" />
+          </svg>
+        </button>
+        <button class="nav-icon" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display: none">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
           </svg>
         </button>
         <button class="nav-icon" onclick="showToast('Cart is empty')" style="position: relative">
@@ -498,6 +513,25 @@
 
     <!-- TOAST -->
     <div class="toast" id="toast"></div>
+
+    <!-- THEME TOGGLE -->
+    <script>
+      function updateThemeIcon() {
+        const dark = document.body.classList.contains("dark-mode");
+        document.getElementById("themeIconMoon").style.display = dark ? "none" : "block";
+        document.getElementById("themeIconSun").style.display = dark ? "block" : "none";
+      }
+      function toggleTheme() {
+        document.body.classList.toggle("dark-mode");
+        const dark = document.body.classList.contains("dark-mode");
+        localStorage.setItem("outfique-theme", dark ? "dark" : "light");
+        updateThemeIcon();
+        if (typeof showToast === "function") {
+          showToast(dark ? "Dark mode on" : "Light mode on");
+        }
+      }
+      updateThemeIcon();
+    </script>
 
     <script src="assets/Font End/js/index.js"></script>
     <script src="assets/Back End/sign-out.js"></script>

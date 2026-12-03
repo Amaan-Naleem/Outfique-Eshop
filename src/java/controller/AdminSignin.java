@@ -79,7 +79,7 @@ public class AdminSignin extends HttpServlet {
                     responseObject.addProperty("message", "Login Success");
                 }
             }
-s.close();
+            s.close();
         }
         String responseText = gson.toJson(responseObject);
         response.setContentType("application/json");

@@ -28,7 +28,7 @@ public class Product  implements Serializable{
     private int id;
     @Column(name = "name", length = 45, nullable = false)
     private String name;
-    @Column(name = "description", length = 45, nullable = false)
+    @Column(name = "description", length = 200, nullable = false)
     private String description;
     @Column(name = "price", nullable = false)
     private Double price;
@@ -48,9 +48,6 @@ public class Product  implements Serializable{
     @ManyToOne()
     @JoinColumn(name = "condition_id")
     private Condition condition;
-    @ManyToOne()
-    @JoinColumn(name = "qualty_id")
-    private Qualty qualty;
     @ManyToOne()
     @JoinColumn(name = "user_id")
     private User user;
@@ -164,13 +161,7 @@ public class Product  implements Serializable{
         this.condition = condition;
     }
 
-    public Qualty getQualty() {
-        return qualty;
-    }
 
-    public void setQualty(Qualty qualty) {
-        this.qualty = qualty;
-    }
 
     public User getUser() {
         return user;

@@ -31,6 +31,7 @@ body {
   color: var(--charcoal);
   overflow-x: hidden;
   cursor: none;
+  transition: background 0.5s ease, color 0.5s ease;
 }
 @media (max-width: 900px) { body { cursor: auto; } }
 
@@ -528,13 +529,14 @@ nav.scrolled {
   color: var(--charcoal);
   line-height: 1;
   margin-bottom: 0.3rem;
-  transition: opacity 0.4s, transform 0.4s;
+  transition: opacity 0.4s, transform 0.4s, color 0.5s ease;
 }
 .muse-tagline {
   font-size: 0.55rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgba(26, 26, 26, 0.45);
+  transition: color 0.5s ease;
 }
 
 @media (max-width: 1180px) {
@@ -930,6 +932,7 @@ nav.scrolled {
   color: var(--charcoal);
   line-height: 1.05;
   letter-spacing: -0.02em;
+  transition: color 0.5s ease;
 }
 .section-title em { font-style: italic; color: var(--gold); }
 .section-sub {
@@ -938,6 +941,7 @@ nav.scrolled {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: rgba(26, 26, 26, 0.45);
+  transition: color 0.5s ease;
 }
 
 /* ── REVEAL ANIMATION ── */
@@ -1076,6 +1080,7 @@ nav.scrolled {
   background: var(--warm-grey);
   position: relative;
   overflow: hidden;
+  transition: background 0.5s ease;
 }
 .editorial::before {
   content: "01";
@@ -1125,6 +1130,7 @@ nav.scrolled {
   line-height: 1.05;
   margin-bottom: 2rem;
   letter-spacing: -0.02em;
+  transition: color 0.5s ease;
 }
 .ed-title em { font-style: italic; color: var(--gold); }
 .ed-body {
@@ -1134,6 +1140,7 @@ nav.scrolled {
   max-width: 440px;
   margin-bottom: 2.5rem;
   letter-spacing: 0.02em;
+  transition: color 0.5s ease;
 }
 .ed-signature {
   display: flex;
@@ -1146,6 +1153,7 @@ nav.scrolled {
   font-style: italic;
   font-size: 0.95rem;
   color: var(--charcoal);
+  transition: color 0.5s ease;
 }
 
 /* ── PRODUCT COUNT ── */
@@ -1195,7 +1203,7 @@ nav.scrolled {
   overflow: hidden;
   border-radius: 2px;
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
-  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), background 0.5s ease;
   cursor: pointer;
   opacity: 0;
   transform: translateY(30px);
@@ -1310,6 +1318,7 @@ nav.scrolled {
   font-weight: 400;
   margin-bottom: 0.7rem;
   color: var(--charcoal);
+  transition: color 0.5s ease;
 }
 .product-bottom {
   display: flex;
@@ -1322,6 +1331,7 @@ nav.scrolled {
   color: var(--charcoal);
   font-family: var(--serif);
   font-size: 1.1rem;
+  transition: color 0.5s ease;
 }
 .product-timer {
   font-size: 0.55rem;
@@ -1331,6 +1341,7 @@ nav.scrolled {
   padding: 0.3rem 0.7rem;
   border-radius: 20px;
   font-weight: 500;
+  transition: color 0.5s ease, background 0.5s ease;
 }
 .product-timer.urgent {
   color: #c0392b;
@@ -1496,7 +1507,11 @@ nav.scrolled {
 }
 
 /* ── TESTIMONIALS ── */
-.testimonials { padding: 7rem 4rem; background: var(--warm-white); }
+.testimonials {
+  padding: 7rem 4rem;
+  background: var(--warm-white);
+  transition: background 0.5s ease;
+}
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1510,7 +1525,7 @@ nav.scrolled {
   position: relative;
   border-radius: 2px;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
-  transition: all 0.4s ease;
+  transition: all 0.4s ease, background 0.5s ease;
 }
 .testi-card.featured {
   background: var(--charcoal);
@@ -1539,6 +1554,7 @@ nav.scrolled {
   color: rgba(26, 26, 26, 0.78);
   font-style: italic;
   font-family: var(--serif);
+  transition: color 0.5s ease;
 }
 .testi-card.featured p { color: rgba(245, 240, 232, 0.85); }
 .testi-card p em { color: var(--gold); font-weight: 500; }
@@ -1565,6 +1581,7 @@ nav.scrolled {
   font-size: 0.78rem;
   letter-spacing: 0.05em;
   font-weight: 600;
+  transition: color 0.5s ease;
 }
 .testi-card.featured .testi-author strong { color: var(--cream); }
 .testi-author span {
@@ -1572,6 +1589,7 @@ nav.scrolled {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(26, 26, 26, 0.4);
+  transition: color 0.5s ease;
 }
 .testi-card.featured .testi-author span { color: rgba(245, 240, 232, 0.4); }
 .testi-stars {
@@ -1780,6 +1798,72 @@ footer {
   min-width: 220px;
 }
 .toast.show { transform: translateY(0); opacity: 1; }
+
+/* ════════════════════════════════════════════════ */
+/* ════════════ DARK MODE ═══════════════════════ */
+/* ════════════════════════════════════════════════ */
+body.dark-mode {
+  background: #121110;
+  color: var(--cream);
+}
+body.dark-mode .grain {
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+body.dark-mode ::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* Section titles & subtitles → light */
+body.dark-mode .section-title { color: var(--cream); }
+body.dark-mode .section-sub { color: rgba(245, 240, 232, 0.45); }
+
+/* Muse meta text → light */
+body.dark-mode .muse-label { color: var(--cream); }
+body.dark-mode .muse-tagline { color: rgba(245, 240, 232, 0.45); }
+
+/* Editorial section → dark */
+body.dark-mode .editorial { background: #1a1813; }
+body.dark-mode .ed-title { color: var(--cream); }
+body.dark-mode .ed-body { color: rgba(245, 240, 232, 0.65); }
+body.dark-mode .ed-sig-text { color: var(--cream); }
+
+/* Product cards → dark */
+body.dark-mode .product-card {
+  background: #1e1c18;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+body.dark-mode .product-card:hover {
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+}
+body.dark-mode .product-name { color: var(--cream); }
+body.dark-mode .product-price { color: var(--cream); }
+body.dark-mode .product-timer {
+  color: rgba(245, 240, 232, 0.5);
+  background: #2a2721;
+}
+body.dark-mode .product-timer.urgent {
+  color: #e57368;
+  background: #33201d;
+}
+
+/* Testimonials → dark */
+body.dark-mode .testimonials { background: #121110; }
+body.dark-mode .testi-card {
+  background: #1e1c18;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+body.dark-mode .testi-card:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+body.dark-mode .testi-card p { color: rgba(245, 240, 232, 0.78); }
+body.dark-mode .testi-author strong { color: var(--cream); }
+body.dark-mode .testi-author span { color: rgba(245, 240, 232, 0.4); }
+body.dark-mode .testi-card.featured {
+  background: #262320;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+}
 
 /* ── RESPONSIVE ── */
 @media (max-width: 1100px) {

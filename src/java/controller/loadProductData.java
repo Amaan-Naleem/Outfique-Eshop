@@ -13,6 +13,7 @@ import hibernate.Color;
 import hibernate.Condition;
 import hibernate.Model;
 import hibernate.Size;
+import hibernate.Status;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.List;
@@ -70,6 +71,11 @@ public class loadProductData extends HttpServlet {
         Criteria c6 = s.createCriteria(Size.class);
         List<Size> sizeList = c6.list();
         //get size
+        
+         //get status
+        Criteria c7 = s.createCriteria(Status.class);
+        List<Status> statusList = c7.list();
+        //get Status
         Gson gson = new Gson();
         
         responseObject.addProperty("status", true);
@@ -80,6 +86,7 @@ public class loadProductData extends HttpServlet {
         responseObject.add("colorList", gson.toJsonTree(colorList));
         responseObject.add("conditionList", gson.toJsonTree(conditionList));
         responseObject.add("sizeList", gson.toJsonTree(sizeList));
+        responseObject.add("statusList", gson.toJsonTree(statusList));
         response.setContentType("application/json");
         response.getWriter().write(gson.toJson(responseObject));
     }

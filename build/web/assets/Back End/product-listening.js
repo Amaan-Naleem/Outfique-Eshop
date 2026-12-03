@@ -51,8 +51,11 @@ async function loadProductData() {
             loadSelect("pCategory", json.categoryList, "name");
             loadSelect("pBadge", json.conditionList, "name");
             loadSelect("colors", json.colorList, "name");
+            loadSelect("size" , json.sizeList , "name");
+            loadSelect("status",json.statusList,"value");
             modelList = json.modelList || [];
             brandList = json.brandList || [];
+            
         }
     }
 }
