@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart — Outfique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/cart.css" />
+  <link rel="stylesheet" href="assets/Font End/css/error-notification.css" />
+  <link rel="stylesheet" href="assets/Font End/css/success-notification.css" />
+
+</head>
+<body  onload="loadCartItems();">
+  <div class="ambient" aria-hidden="true"><span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span></div>
+
+  <header class="nav">
+    <a class="brand" href="index.html">Outfique</a>
+    <nav class="nav__links">
+      <a href="product.html">Shop</a><a href="#">Collections</a><a href="#">Atelier</a><a href="#">Journal</a>
+    </nav>
+    <div class="nav__icons">
+      <button class="icon-btn" aria-label="Search"><svg viewBox="0 0 24 24" width="19" height="19"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" aria-label="Account"><svg viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" id="bagBtn" aria-label="Bag"><svg viewBox="0 0 24 24" width="19" height="19"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="bag-count" id="bagCount">0</span></button>
+    </div>
+  </header>
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span class="sep">/</span><span class="current">Cart</span>
+  </nav>
+
+  <section class="cart-head">
+    <p class="eyebrow">Outfique · Atelier</p>
+    <h1 class="cart-title">Your Cart <small id="itemCount"></small></h1>
+    <div class="ship glass" id="shipBox">
+      <p class="ship__text" id="shipText"></p>
+      <div class="ship__bar"><div class="ship__fill" id="shipFill"></div></div>
+    </div>
+  </section>
+
+  <main class="cart" id="cartWrap">
+    <div class="cart-table">
+      <div class="items__bar">
+        <span class="items__label">Cart Items</span>
+        <button class="link-btn" id="clearCart" type="button">Clear Shopping Cart</button>
+      </div>
+      <table class="cart-tbl">
+        <thead>
+          <tr>
+            <th scope="col" class="product-remove"></th>
+            <th scope="col" class="product-title" colspan="2">Product</th>
+            <th scope="col" class="product-price">Price</th>
+            <th scope="col" class="product-quantity">Quantity</th>
+            <th scope="col" class="product-subtotal">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="cart-item-container">
+          <tr class="item" id="cart-item-row" style="--i:0">
+            <td class="product-remove"><button class="remove" aria-label="Remove"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></td>
+            <td class="product-thumbnail"><div class="item__media"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5'%3E%3Crect width='4' height='5' fill='%23ddc9b3'/%3E%3C/svg%3E" alt=""></div></td>
+            <td class="product-title">
+              <p class="item__cat">Category</p>
+              <h3 class="item__name">Title</h3>
+              <div class="item__meta"><span><i class="swatch" style="--c:#c9a877"></i><b class="item__color">Color</b></span><span class="item__size">Size</span></div>
+              <button class="link-btn">Save for later</button>
+            </td>
+            <td class="product-price item__unit" data-title="Price">Rs. 100,000.00</td>
+            <td class="product-quantity" data-title="Quantity"><div class="qty"><button data-step="-1" aria-label="Decrease">–</button><output>1</output><button data-step="1" aria-label="Increase">+</button></div></td>
+            <td class="product-subtotal item__total" data-title="Subtotal">Rs. 100,000.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <a class="continue" href="product.html">← Continue shopping</a>
+    </div>
+
+    <aside class="summary glass">
+      <h2>Order Summary</h2>
+      <div class="line line--discount" id="discRow" style="display:none"><span>Promo discount</span><b id="disc">RS.0</b></div>
+      <div class="line"><span>Shipping</span><b id="ship"></b></div>
+      <div class="divider"></div>
+      <div class="total"><span>Total</span><strong id="total"></strong></div>
+
+      <div class="promo" id="promoBox">
+        <input id="promoInput" placeholder="Promo code" autocomplete="off" />
+        <button class="btn btn--dark ripple" id="promoBtn">Apply</button>
+      </div>
+      <p class="promo-msg" id="promoMsg"></p>
+
+      <button class="btn btn--gold btn--block ripple" id="checkout">Checkout</button>
+      <ul class="assurances">
+        <li>Complimentary shipping over $1,500</li>
+        <li>30-day returns</li>
+        <li>Secure payment</li>
+      </ul>
+    </aside>
+  </main>
+
+  <section class="empty glass" id="emptyState">
+    <div class="empty__ring"><svg viewBox="0 0 24 24" width="38" height="38"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></div>
+    <h2>Your cart is empty</h2>
+    <p>Discover considered pieces, made to last.</p>
+    <a class="btn btn--gold ripple" href="product.html">Explore the collection</a>
+  </section>
+
+  <footer class="footer">
+    <p class="footer__brand">Outfique</p>
+    <p class="footer__note">Considered clothing, made to last. © 2026 Outfique Atelier.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/Font End/js/cart.js"></script>
+ <script src="assets/Back End/cart.js"></script>
+
+</body>
+</html>

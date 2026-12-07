@@ -3,10 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/D:/Educations/My%20Projects/Eshops/O%20U%20T%20F%20I%20Q%20U%20E/Outfique/web/product.html</file>
-            <file>file:/D:/Educations/My%20Projects/Eshops/O%20U%20T%20F%20I%20Q%20U%20E/Outfique/src/java/controller/SearchProducts.java</file>
-            <file>file:/D:/Educations/My%20Projects/Eshops/O%20U%20T%20F%20I%20Q%20U%20E/Outfique/web/single-product.html</file>
-            <file>file:/D:/Educations/My%20Projects/Eshops/O%20U%20T%20F%20I%20Q%20U%20E/Outfique/web/assets/Back%20End/search.js</file>
+            <file>file:/D:/Educations/My%20Projects/Eshops/O%20U%20T%20F%20I%20Q%20U%20E/Outfique/web/cart.html</file>
+            <file>file:/D:/Educations/My%20Projects/Eshops/O%20U%20T%20F%20I%20Q%20U%20E/Outfique/src/java/controller/LoadCartItems.java</file>
+            <file>file:/D:/Educations/My%20Projects/Eshops/O%20U%20T%20F%20I%20Q%20U%20E/Outfique/web/assets/Back%20End/cart.js</file>
+            <file>file:/D:/Educations/My%20Projects/Eshops/O%20U%20T%20F%20I%20Q%20U%20E/Outfique/web/assets/Back%20End/index.js</file>
         </group>
     </open-files>
 </project-private>

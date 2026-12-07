@@ -2,9 +2,12 @@ package controller;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import hibernate.Cart;
 import hibernate.HibernateUtil;
+import hibernate.Product;
 import hibernate.User;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -16,6 +19,7 @@ import model.Util;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Criterion;
 import org.hibernate.criterion.Restrictions;
 
@@ -68,6 +72,32 @@ public class SignIn extends HttpServlet {
                     responseObject.addProperty("message", "1");
                 } else {
                     ses.setAttribute("user", u);
+
+                    // move guest session cart into the user's DB cart
+                    ArrayList<Cart> sessionCart = (ArrayList<Cart>) ses.getAttribute("sessionCart");
+                    if (sessionCart != null) {
+                        Transaction tr = s.beginTransaction();
+                        for (Cart sc : sessionCart) {
+                            Product product = (Product) s.get(Product.class, sc.getProduct().getId());
+                            Criteria c1 = s.createCriteria(Cart.class);
+                            c1.add(Restrictions.eq("user", u));
+                            c1.add(Restrictions.eq("product", product));
+                            if (c1.list().isEmpty()) {
+                                Cart cart = new Cart();
+                                cart.setQty(sc.getQty());
+                                cart.setUser(u);
+                                cart.setProduct(product);
+                                s.save(cart);
+                            } else {
+                                Cart cart = (Cart) c1.list().get(0);
+                                int newQty = Integer.parseInt(cart.getQty()) + Integer.parseInt(sc.getQty());
+                                cart.setQty(String.valueOf(newQty));
+                                s.update(cart);
+                            }
+                        }
+                        tr.commit();
+                        ses.removeAttribute("sessionCart");
+                    }
                     responseObject.addProperty("status", true);
                     responseObject.addProperty("message", "Login Success");
                 }

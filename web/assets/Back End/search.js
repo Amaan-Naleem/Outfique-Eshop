@@ -171,10 +171,19 @@ st_product_clone.querySelector("#st-product-a-2").href="single-product.html?id="
 }
 
 
+async function addToCart(productID, qty) {
+    const response    =  await fetch("AddToCart?prId=" + productID + "&qty=" + qty);
+    if (response.ok) {
+        const json = await response.json();
+        if (json.status) {
+                showNotifySuccess(json.message);
+        } else {
+        }
+    } else {
+    }
+    }
+    
 
-function addToCart(productID, qty) {
-    console.log(productID + "" + qty);
-}
 
 
 

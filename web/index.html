@@ -11,8 +11,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/Font End/css/index.css" />
+        <link rel="stylesheet" href="assets/Font End/css/error-notification.css" />
+  <link rel="stylesheet" href="assets/Font End/css/success-notification.css" />
   </head>
-  <body>
+  <body onload="CheckSessionCart();">
     <script>
       if (localStorage.getItem("outfique-theme") === "dark") {
         document.body.classList.add("dark-mode");
@@ -535,6 +537,8 @@
 
     <script src="assets/Font End/js/index.js"></script>
     <script src="assets/Back End/sign-out.js"></script>
+    <script src="assets/Back End/index.js"></script>
+
 
   </body>
 </html>
