@@ -11,10 +11,11 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/Font End/css/index.css" />
+    <link rel="stylesheet" href="assets/Font End/css/site.css" />
         <link rel="stylesheet" href="assets/Font End/css/error-notification.css" />
   <link rel="stylesheet" href="assets/Font End/css/success-notification.css" />
   </head>
-  <body onload="CheckSessionCart();">
+  <body onload="CheckSessionCart().then(refreshCartCount); loadnewArrivals();">
     <script>
       if (localStorage.getItem("outfique-theme") === "dark") {
         document.body.classList.add("dark-mode");
@@ -84,13 +85,13 @@
 
     <!-- NAVBAR -->
     <nav id="navbar">
-      <a href="#" class="nav-logo">OUT<span>F</span>IQUE</a>
+      <a href="index.html" class="nav-logo">OUT<span>F</span>IQUE</a>
       <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#shop">Shop</a></li>
-        <li><a href="#categories">Categories</a></li>
-        <li><a href="#lookbook">Lookbook</a></li>
-        <li><a href="#story">Story</a></li>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#shop">Shop</a></li>
+        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="index.html#lookbook">Lookbook</a></li>
+        <li><a href="index.html#story">Story</a></li>
       </ul>
       <div class="nav-right">
         <button class="nav-icon" onclick="showToast('Search coming soon')">
@@ -108,14 +109,27 @@
             <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
           </svg>
         </button>
-        <button class="nav-icon" onclick="showToast('Cart is empty')" style="position: relative">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <path d="M16 10a4 4 0 0 1-8 0" />
-          </svg>
-          <span class="cart-badge" id="cartBadge">0</span>
-        </button>
+        <div class="nav-cart" id="cartWrap">
+          <button class="nav-icon" id="cartBtn" aria-label="Open bag preview" aria-expanded="false" onclick="toggleCartPreview(event)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="cart-badge" id="cartBadge" hidden>0</span>
+          </button>
+          <div class="cart-preview" id="cartPreview" role="dialog" aria-label="Bag preview">
+            <div class="cp-head">
+              <span class="cp-title">Your Bag</span>
+              <span class="cp-count" id="cpCount">0 pieces</span>
+            </div>
+            <div class="cp-body" id="cpBody"><p class="cp-empty">Your bag is empty.</p></div>
+            <div class="cp-foot">
+              <div class="cp-total"><span>Subtotal</span><strong id="cpTotal">Rs. 0.00</strong></div>
+              <a href="cart.html" class="cp-view-btn">View Cart</a>
+            </div>
+          </div>
+        </div>
         <button class="nav-icon" onclick="openPanel()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="12" cy="8" r="4" />
@@ -279,7 +293,7 @@
         <p class="section-sub">Four worlds. One signature.</p>
       </div>
       <div class="categories-grid">
-        <div class="cat-card tall reveal">
+        <a href="product.html?category=Women" class="cat-card tall reveal">
           <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Women" />
           <div class="cat-overlay">
             <div class="cat-tag">Bestseller</div>
@@ -288,8 +302,8 @@
           </div>
           <div class="cat-glow"></div>
           <div class="cat-num">01</div>
-        </div>
-        <div class="cat-card reveal">
+        </a>
+        <a href="product.html?category=Men" class="cat-card reveal">
           <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Men" />
           <div class="cat-overlay">
             <div class="cat-tag">New In</div>
@@ -298,8 +312,8 @@
           </div>
           <div class="cat-glow"></div>
           <div class="cat-num">02</div>
-        </div>
-        <div class="cat-card reveal">
+        </a>
+        <a href="product.html?category=Accessories" class="cat-card reveal">
           <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80" alt="Accessories" />
           <div class="cat-overlay">
             <div class="cat-tag">Premium</div>
@@ -308,8 +322,8 @@
           </div>
           <div class="cat-glow"></div>
           <div class="cat-num">03</div>
-        </div>
-        <div class="cat-card reveal">
+        </a>
+        <a href="product.html?category=Footwear" class="cat-card reveal">
           <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="Footwear" />
           <div class="cat-overlay">
             <div class="cat-tag">Limited</div>
@@ -318,7 +332,7 @@
           </div>
           <div class="cat-glow"></div>
           <div class="cat-num">04</div>
-        </div>
+        </a>
       </div>
     </section>
 
@@ -352,7 +366,7 @@
         <p class="section-sub">Hand-selected. Editor-tested. Made to last.</p>
       </div>
       <div class="products-grid" id="productsGrid"></div>
-    </section>
+        </section>
 
     <!-- ════════════ LOOKBOOK ════════════ -->
     <section class="lookbook" id="lookbook">
@@ -516,26 +530,9 @@
     <!-- TOAST -->
     <div class="toast" id="toast"></div>
 
-    <!-- THEME TOGGLE -->
-    <script>
-      function updateThemeIcon() {
-        const dark = document.body.classList.contains("dark-mode");
-        document.getElementById("themeIconMoon").style.display = dark ? "none" : "block";
-        document.getElementById("themeIconSun").style.display = dark ? "block" : "none";
-      }
-      function toggleTheme() {
-        document.body.classList.toggle("dark-mode");
-        const dark = document.body.classList.contains("dark-mode");
-        localStorage.setItem("outfique-theme", dark ? "dark" : "light");
-        updateThemeIcon();
-        if (typeof showToast === "function") {
-          showToast(dark ? "Dark mode on" : "Light mode on");
-        }
-      }
-      updateThemeIcon();
-    </script>
 
     <script src="assets/Font End/js/index.js"></script>
+    <script src="assets/Font End/js/site.js"></script>
     <script src="assets/Back End/sign-out.js"></script>
     <script src="assets/Back End/index.js"></script>
 

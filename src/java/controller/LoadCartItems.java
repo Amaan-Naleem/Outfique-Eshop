@@ -55,7 +55,7 @@ public class LoadCartItems extends HttpServlet {
                 responseObjet.add("cartItem", gson.toJsonTree(cartList));
             }
         } else {
-            ArrayList<Cart> sessionCarts = (ArrayList<Cart>) request.getSession().getAttribute("sessionCrt");
+            ArrayList<Cart> sessionCarts = (ArrayList<Cart>) request.getSession().getAttribute("sessionCart");
             if (sessionCarts != null) {
                 if (sessionCarts.isEmpty()) {
                     responseObjet.addProperty("message", "Your cart Is Empty !");

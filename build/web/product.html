@@ -1,296 +1,359 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Shop — Outfique</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop — Outfique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Italiana&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="assets/Font End/css/index.css" />
+    <link rel="stylesheet" href="assets/Font End/css/site.css" />
+    <link rel="stylesheet" href="assets/Font End/css/notify.css" />
+    <link rel="stylesheet" href="assets/Font End/css/error-notification.css" />
+    <link rel="stylesheet" href="assets/Font End/css/success-notification.css" />
+  </head>
+  <body onload="viewAllProducts();">
+    <script>
+      if (localStorage.getItem("outfique-theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    </script>
 
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
 
-        <link rel="stylesheet" href="assets/Font End/css/product.css" />
-        <link rel="stylesheet" href="assets/Font End/css/error-notification.css" />
-        <link rel="stylesheet" href="assets/Font End/css/success-notification.css" />
-    </head>
-    <body onload="viewAllProducts();">
+    <!-- GRAIN OVERLAY -->
+    <div class="grain"></div>
 
-        <!-- ══════════ Ambient Background ══════════ -->
-        <div class="ofq-bg" aria-hidden="true">
-            <div class="ofq-bg-gradient"></div>
-            <div class="ofq-bg-shape ofq-bg-shape--1"></div>
-            <div class="ofq-bg-shape ofq-bg-shape--2"></div>
-            <div class="ofq-bg-shape ofq-bg-shape--3"></div>
-            <div class="ofq-bg-light"></div>
+    <!-- OVERLAY -->
+    <div class="overlay" id="overlay" onclick="closePanel()"></div>
+
+    <!-- SIDE PANEL -->
+    <div class="side-panel" id="sidePanel">
+      <button class="panel-close" onclick="closePanel()">✕</button>
+      <div class="panel-avatar">G</div>
+      <div class="panel-name">Guest User</div>
+      <div class="panel-email">guest@outfique.com</div>
+      <div class="panel-divider"></div>
+      <a href="my-profile.html" class="panel-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+        </svg>
+        <span>My Profile</span>
+      </a>
+      <a href="orders.html" class="panel-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+          <circle cx="12" cy="12" r="2" />
+        </svg>
+        <span>Orders</span>
+      </a>
+      <a href="settings.html" class="panel-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+        <span>Settings</span>
+      </a>
+      <a href="wishlist.html" class="panel-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+        <span>Wishlist</span>
+      </a>
+      <div class="panel-divider"></div>
+      <button class="panel-signout" onclick="showToast('Signed out successfully')">Sign Out</button>
+    </div>
+
+    <!-- NAVBAR (identical to index.html) -->
+    <nav id="navbar">
+      <a href="index.html" class="nav-logo">OUT<span>F</span>IQUE</a>
+      <ul class="nav-links">
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#shop">Shop</a></li>
+        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="index.html#lookbook">Lookbook</a></li>
+        <li><a href="index.html#story">Story</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="nav-icon" onclick="showToast('Search coming soon')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+        </button>
+        <button class="nav-icon" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="display: none">
+            <circle cx="12" cy="12" r="5" />
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+          </svg>
+        </button>
+        <div class="nav-cart" id="cartWrap">
+          <button class="nav-icon" id="cartBtn" aria-label="Open bag preview" aria-expanded="false" onclick="toggleCartPreview(event)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="cart-badge" id="cartBadge" hidden>0</span>
+          </button>
+          <div class="cart-preview" id="cartPreview" role="dialog" aria-label="Bag preview">
+            <div class="cp-head">
+              <span class="cp-title">Your Bag</span>
+              <span class="cp-count" id="cpCount">0 pieces</span>
+            </div>
+            <div class="cp-body" id="cpBody"><p class="cp-empty">Your bag is empty.</p></div>
+            <div class="cp-foot">
+              <div class="cp-total"><span>Subtotal</span><strong id="cpTotal">Rs. 0.00</strong></div>
+              <a href="cart.html" class="cp-view-btn">View Cart</a>
+            </div>
+          </div>
+        </div>
+        <button class="nav-icon" onclick="openPanel()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+          </svg>
+        </button>
+        <a href="admin-signin.html" class="admin-btn">Admin</a>
+      </div>
+    </nav>
+
+    <main class="shop-page">
+
+      <!-- PAGE HEADER (same design as the index section headers) -->
+      <section class="section shop-head">
+        <div class="section-header">
+          <span class="section-eyebrow">Curated Collection</span>
+          <h1 class="section-title" id="pageTitle">The <em>Boutique</em></h1>
+          <p class="section-sub">Timeless pieces, hand-selected for the discerning wardrobe.</p>
+        </div>
+      </section>
+
+      <!-- SEARCH & SORT TOOLBAR -->
+      <section class="shop-toolbar">
+        <div class="ofq-search" id="ofqSearch">
+          <i class="fa-solid fa-magnifying-glass ofq-search-icon"></i>
+          <input type="text" id="ofqSearchInput" class="ofq-search-input" placeholder="Search for pieces, brands, styles…" autocomplete="off" />
+          <button class="ofq-search-btn" id="ofqSearchBtn" type="button">
+            <span>Search</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
         </div>
 
-        <!-- ══════════ Navigation ══════════ -->
-        <header class="ofq-nav">
-            <div class="ofq-nav-inner">
-                <a href="index.html" class="ofq-logo">
-                    <span class="ofq-logo-mark">O</span>
-                    <span class="ofq-logo-text">Outfique</span>
-                </a>
+        <div class="ofq-toolbar-meta">
+          <p class="ofq-count"><span id="all-item-count">0</span> pieces found</p>
 
-                <nav class="ofq-nav-links">
-                    <a href="index.html" class="ofq-nav-link">Home</a>
-                    <a href="products.html" class="ofq-nav-link ofq-nav-link--active">Shop</a>
-                    <a href="#" class="ofq-nav-link">Collections</a>
-                    <a href="#" class="ofq-nav-link">About</a>
-                </nav>
+          <div class="ofq-sort" id="ofqSort">
+            <button class="ofq-sort-btn" id="ofqSortBtn" type="button">
+              <i class="fa-solid fa-arrow-down-wide-short"></i>
+              <span id="ofqSortLabel">Sort · Newest</span>
+              <i class="fa-solid fa-chevron-down ofq-sort-chev"></i>
+            </button>
+            <ul class="ofq-sort-menu" id="ofqSortMenu">
+              <li class="ofq-sort-item ofq-sort-item--active" data-sort="newest">Newest</li>
+              <li class="ofq-sort-item" data-sort="price-asc">Price · Low → High</li>
+              <li class="ofq-sort-item" data-sort="price-desc">Price · High → Low</li>
+              <li class="ofq-sort-item" data-sort="az">A – Z</li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
-                <div class="ofq-nav-actions">
-                    <button class="ofq-icon-btn" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button>
-                    <button class="ofq-icon-btn" aria-label="Cart">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                        <span class="ofq-cart-count">2</span>
-                    </button>
-                    <a href="profile.html" class="ofq-icon-btn" aria-label="Account"><i class="fa-regular fa-user"></i></a>
-                    <button class="ofq-burger" id="ofqBurger" aria-label="Menu">
-                        <span></span><span></span><span></span>
-                    </button>
-                </div>
+      <section class="shop-layout">
+
+        <!-- SIDEBAR FILTERS -->
+        <aside class="ofq-sidebar" id="ofqSidebar">
+          <div class="ofq-sidebar-head">
+            <h2 class="ofq-sidebar-title">Refine</h2>
+            <button class="ofq-clear-btn" type="button">Clear all</button>
+            <button class="ofq-sidebar-close" id="ofqSidebarClose" type="button" aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <!-- Category -->
+          <div class="ofq-filter ofq-filter--open">
+            <button class="ofq-filter-head" type="button">
+              <span>Category</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="ofq-filter-body" id="category-option">
+              <label class="ofq-check ofq-tpl" id="category-li">
+                <input type="radio" name="category" />
+                <span class="ofq-check-box"></span>
+                <span id="category-a"></span>
+              </label>
             </div>
-        </header>
+          </div>
 
-        <main class="ofq-page">
+          <!-- Brand -->
+          <div class="ofq-filter ofq-filter--open">
+            <button class="ofq-filter-head" type="button">
+              <span>Brand</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="ofq-filter-body" id="brand-option">
+              <label class="ofq-check ofq-tpl" id="brand-li">
+                <input type="radio" name="brand" />
+                <span class="ofq-check-box"></span>
+                <span id="brand-a"></span>
+              </label>
+            </div>
+          </div>
 
-            <!-- ══════════ Page Header ══════════ -->
-            <section class="ofq-page-head ofq-reveal" data-anim="fade-up">
-                <p class="ofq-eyebrow">Curated Collection</p>
-                <h1 class="ofq-page-title">The <em>Boutique</em></h1>
-                <p class="ofq-page-sub">Timeless pieces, hand-selected for the discerning wardrobe.</p>
-                <span class="ofq-head-rule"></span>
-            </section>
+          <!-- Model -->
+          <div class="ofq-filter">
+            <button class="ofq-filter-head" type="button">
+              <span>Model</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="ofq-filter-body" id="model-option">
+              <label class="ofq-check ofq-tpl" id="model-li">
+                <input type="radio" name="model" />
+                <span class="ofq-check-box"></span>
+                <span id="model-a"></span>
+              </label>
+            </div>
+          </div>
 
-            <!-- ══════════ Search & Sort Toolbar ══════════ -->
-            <section class="ofq-toolbar ofq-reveal" data-anim="fade-down">
-                <div class="ofq-search" id="ofqSearch">
-                    <i class="fa-solid fa-magnifying-glass ofq-search-icon"></i>
-                    <input type="text" id="ofqSearchInput" class="ofq-search-input" placeholder="Search for pieces, brands, styles…" autocomplete="off" />
-                    <button class="ofq-search-btn" id="ofqSearchBtn" type="button">
-                        <span>Search</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-
-                <div class="ofq-toolbar-meta">
-                    <p class="ofq-count"><span id="all-item-count">9</span> pieces found</p>
-
-                    <div class="ofq-sort" id="ofqSort">
-                        <button class="ofq-sort-btn" id="ofqSortBtn" type="button">
-                            <i class="fa-solid fa-arrow-down-wide-short"></i>
-                            <span id="ofqSortLabel">Sort · Newest</span>
-                            <i class="fa-solid fa-chevron-down ofq-sort-chev"></i>
-                        </button>
-                        <ul class="ofq-sort-menu" id="ofqSortMenu">
-                            <li class="ofq-sort-item ofq-sort-item--active" data-sort="newest">Newest</li>
-                            <li class="ofq-sort-item" data-sort="price-asc">Price · Low → High</li>
-                            <li class="ofq-sort-item" data-sort="price-desc">Price · High → Low</li>
-                            <li class="ofq-sort-item" data-sort="az">A – Z</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- ══════════ Shop Layout ══════════ -->
-            <section class="ofq-shop">
-
-                <!-- ── Sidebar Filters ── -->
-                <aside class="ofq-sidebar ofq-reveal" data-anim="fade-right" id="ofqSidebar">
-                    <div class="ofq-sidebar-head">
-                        <h2 class="ofq-sidebar-title">Refine</h2>
-                        <button class="ofq-clear-btn" type="button">Clear all</button>
-                        <button class="ofq-sidebar-close" id="ofqSidebarClose" aria-label="Close filters"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
-
-                    <!-- Category -->
-                    <div class="ofq-filter ofq-filter--open">
-                        <button class="ofq-filter-head" type="button">
-                            <span>Category</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="ofq-filter-body" id="category-option">
-                            <label class="ofq-check" id="category-li">
-                                <input type="checkbox" name="category" />
-                                <span class="ofq-check-box"></span>
-                                <span id="category-a"></span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Brand -->
-                    <div class="ofq-filter ofq-filter--open">
-                        <button class="ofq-filter-head" type="button">
-                            <span>Brand</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="ofq-filter-body" id="brand-option">
-                            <label class="ofq-check" id="brand-li">
-                                <input type="radio" name="brand" />
-                                <span class="ofq-check-box"></span>
-                                <span id="brand-a"></span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Model -->
-                    <div class="ofq-filter">
-                        <button class="ofq-filter-head" type="button">
-                            <span>Model</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="ofq-filter-body" id="model-option">
-                            <label class="ofq-check" id="model-li">
-                                <input type="checkbox" name="model" value="heritage" />
-                                <span class="ofq-check-box"></span>
-                                <span id="model-a"></span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <!-- Color -->
-                    <div class="ofq-filter ofq-filter--open">
-                        <button class="ofq-filter-head" type="button">
-                            <span>Colour</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="ofq-filter-body">
-                            <div class="ofq-swatches" id="color-option">
-                                <button class="ofq-swatch" type="button" data-color="ivory" aria-label="Ivory" id="color-li">
-                                    <span id="color-a" class="ofq-swatch-fill"></span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Condition -->
-                    <div class="ofq-filter">
-                        <button class="ofq-filter-head" type="button">
-                            <span>Condition</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="ofq-filter-body">
-                            <div class="ofq-chips" id="condition-option">
-                                <button class="ofq-chip" type="button" data-condition="new" id="condition-li"><span id="condition-a"></span></button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Price -->
-                    <div class="ofq-filter ofq-filter--open">
-                        <button class="ofq-filter-head" type="button">
-                            <span>Price Range</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-
-                        <div class="ofq-filter-body">
-                            <div class="ofq-range">
-                                <div class="ofq-range-track" id="ofqRangeTrack">
-                                    <div class="ofq-range-fill" id="ofqRangeFill"></div>
-
-                                    <button
-                                        class="ofq-range-thumb"
-                                        id="ofqThumbMin"
-                                        type="button"
-                                        aria-label="Minimum price">
-                                    </button>
-
-                                    <button
-                                        class="ofq-range-thumb"
-                                        id="ofqThumbMax"
-                                        type="button"
-                                        aria-label="Maximum price">
-                                    </button>
-                                </div>
-
-                                <div class="ofq-range-values">
-                                    <span id="ofqPriceMin">Rs 120</span>
-                                    <span id="ofqPriceMax">Rs 4,800</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Size -->
-                    <div class="ofq-filter">
-                        <button class="ofq-filter-head" type="button">
-                            <span>Size</span>
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </button>
-                        <div class="ofq-filter-body">
-                            <div class="ofq-chips" id="size-option">
-                                <button class="ofq-chip" type="button" data-size="xs" id="size-li"><span id="size-a"></span></button>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    
-
-                    <button class="ofq-apply-btn" type="button" id="ofqApplyBtn" onclick="searchProducts(0);">
-                        <span>Apply Filters</span>
-                    </button>
-                </aside>
-
-                <!-- Mobile filter trigger -->
-                <button class="ofq-filter-fab" id="ofqFilterFab" type="button">
-                    <i class="fa-solid fa-sliders"></i> Filters
+          <!-- Colour -->
+          <div class="ofq-filter ofq-filter--open">
+            <button class="ofq-filter-head" type="button">
+              <span>Colour</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="ofq-filter-body">
+              <div class="ofq-swatches" id="color-option">
+                <button class="ofq-swatch ofq-tpl" type="button" id="color-li">
+                  <span id="color-a" class="ofq-swatch-fill"></span>
                 </button>
-                <div class="ofq-sidebar-scrim" id="ofqScrim"></div>
-
-                <!-- ── Product Grid ── -->
-                <div class="ofq-grid-wrap" id="st-product-container">
-                    <div class="ofq-grid" id="ofqGrid">
-
-                        <!-- Card 1 -->
-                        <article class="ofq-card ofq-reveal" data-anim="fade-up">
-                            <div class="ofq-card-media">
-                                <div class="ofq-card-img ofq-img-ph" data-img="silk-slip-dress"></div>
-                                <span class="ofq-card-status ofq-card-status--available">Available</span>
-                                <button class="ofq-wish" type="button" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
-                                <div class="ofq-card-overlay">
-                                    <button class="ofq-quick" type="button" id="st-product-a-2"><i class="fa-regular fa-eye"></i> Quick View</button>
-                                </div>
-                            </div>
-                            <div class="ofq-card-body">
-                                <p class="ofq-card-brand">Maison Aurelle</p>
-                                <h3 class="ofq-card-name">Silk Slip Evening Dress</h3>
-                                <p class="ofq-card-meta">Signature · Dresses · Ivory</p>
-                                <div class="ofq-card-foot">
-                                    <p class="ofq-card-price">$1,240</p>
-                                    <a href="single-product.html" class="ofq-details-btn" id="st-product-a-1">View Details <i class="fa-solid fa-arrow-right"></i></a>
-                                </div>
-                            </div>
-                        </article>
-
-                       
-
-                    <!-- Empty state — backend toggles .ofq-empty--show when no results -->
-                    <div class="ofq-empty" id="ofqEmpty">
-                        <div class="ofq-empty-icon">
-                            <i class="fa-regular fa-gem"></i>
-                        </div>
-                        <h3 class="ofq-empty-title">No products found.</h3>
-                        <p class="ofq-empty-text">Try refining your search or clearing a filter — the perfect piece may be one step away.</p>
-                        <button class="ofq-empty-btn" type="button">Clear all filters</button>
-                    </div>
-                </div>
-
-            </section>
-        </main>
-
-        <!-- ══════════ Footer ══════════ -->
-        <footer class="ofq-footer ofq-reveal" data-anim="fade-up">
-            <div class="ofq-footer-inner">
-                <p class="ofq-footer-logo">Outfique</p>
-                <p class="ofq-footer-tag">Curated luxury, delivered with intention.</p>
-                <p class="ofq-footer-copy">© 2026 Outfique. All rights reserved.</p>
+              </div>
             </div>
-        </footer>
+          </div>
 
+          <!-- Condition -->
+          <div class="ofq-filter">
+            <button class="ofq-filter-head" type="button">
+              <span>Condition</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="ofq-filter-body">
+              <div class="ofq-chips" id="condition-option">
+                <button class="ofq-chip ofq-tpl" type="button" id="condition-li"><span id="condition-a"></span></button>
+              </div>
+            </div>
+          </div>
 
-        <script src="assets/Font End/js/product.js?v=2"></script>
-        <script src="assets/Back End/search.js?v=2"></script>
-    </body>
+          <!-- Price -->
+          <div class="ofq-filter ofq-filter--open">
+            <button class="ofq-filter-head" type="button">
+              <span>Price Range</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="ofq-filter-body">
+              <div class="ofq-range">
+                <div class="ofq-range-track" id="ofqRangeTrack">
+                  <div class="ofq-range-fill" id="ofqRangeFill"></div>
+                  <button class="ofq-range-thumb" id="ofqThumbMin" type="button" aria-label="Minimum price"></button>
+                  <button class="ofq-range-thumb" id="ofqThumbMax" type="button" aria-label="Maximum price"></button>
+                </div>
+                <div class="ofq-range-values">
+                  <span id="ofqPriceMin">Rs 120</span>
+                  <span id="ofqPriceMax">Rs 4,800</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Size -->
+          <div class="ofq-filter">
+            <button class="ofq-filter-head" type="button">
+              <span>Size</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="ofq-filter-body">
+              <div class="ofq-chips" id="size-option">
+                <button class="ofq-chip ofq-tpl" type="button" id="size-li"><span id="size-a"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <button class="ofq-apply-btn" type="button" id="ofqApplyBtn" onclick="searchProducts(0);">Apply Filters</button>
+        </aside>
+
+        <!-- Mobile filter trigger -->
+        <button class="ofq-filter-fab" id="ofqFilterFab" type="button">
+          <i class="fa-solid fa-sliders"></i> Filters
+        </button>
+        <div class="ofq-sidebar-scrim" id="ofqScrim"></div>
+
+        <!-- PRODUCT GRID — rendered by Back End/search.js using the index.html card design -->
+        <div class="ofq-grid-wrap" id="st-product-container">
+          <p class="ofq-loading">Loading the boutique…</p>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- FOOTER (identical to index.html) -->
+    <footer>
+      <div class="footer-brand">
+        <span class="logo">OUTFIQUE</span>
+        <p>Premium fashion curated for those who appreciate quality, craft, and timeless style.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Pinterest">PT</a>
+          <a href="#" aria-label="TikTok">TK</a>
+          <a href="#" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Sustainability</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </footer>
+    <div class="footer-bottom">
+      <p>© 2026 Outfique. All rights reserved.</p>
+      <p>Designed with intention.</p>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script src="assets/Font End/js/index.js"></script>
+    <script src="assets/Font End/js/site.js"></script>
+    <script src="assets/Font End/js/product.js?v=3"></script>
+    <script src="assets/Back End/search.js?v=3"></script>
+  </body>
 </html>

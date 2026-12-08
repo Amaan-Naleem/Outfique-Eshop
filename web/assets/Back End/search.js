@@ -1,10 +1,18 @@
+/* ═══════════════════════════════════════════════════════════
+   OUTFIQUE — Products page data
+   · LoadData        → filter options + full live product list
+   · SearchProducts  → server-side filters (brand, colour, price…)
+   · Category        → applied to the returned list, driven by
+                       the sidebar or by ?category=Women (index.html tiles)
+   ═══════════════════════════════════════════════════════════ */
+
+const DEFAULT_PAGE_HEADING = 'The <em>Boutique</em>';
+
 async function viewAllProducts() {
     const response = await fetch("LoadData");
     if (response.ok) {
         const json = await response.json();
         if (json.status) {
-            console.log(json);
-            document.getElementById("all-item-count").innerHTML = json.allProductCount;
             loadOption("brand", json.brandList, "name");
             loadOption("condition", json.conditionList, "name");
             loadOption("color", json.colorList, "name");
@@ -12,8 +20,12 @@ async function viewAllProducts() {
             loadOption("model", json.modelList, "name");
             loadOption("size", json.sizeList, "name");
 
-
-            updateProductView(json.productList);
+            const presetCategory = getCategoryFromUrl();
+            if (presetCategory) {
+                selectCategoryOption(presetCategory);
+                setPageHeading(presetCategory);
+            }
+            updateProductView(json.productList, presetCategory);
         } else {
             showNotify("Something Went Wrong !");
         }
@@ -33,7 +45,7 @@ function loadOption(prefix, dataList, property) {
     dataList.forEach(item => {
         const clone = template.cloneNode(true);
         clone.removeAttribute("id");
-        clone.classList.remove("choosen", "ofq-chip--active", "ofq-swatch--active");
+        clone.classList.remove("choosen", "ofq-chip--active", "ofq-swatch--active", "ofq-tpl");
 
         const target = clone.querySelector("#" + prefix + "-a");
         if (!target)
@@ -116,10 +128,9 @@ async function searchProducts(firstResult) {
     );
 
     if (response.ok) {
-        const  json = await response.json();
+        const json = await response.json();
         if (json.status) {
-
-            updateProductView(json.productList);
+            updateProductView(json.productList, category_option || "");
         } else {
             showNotify("Something went wrong Please Try Again Later!");
         }
@@ -129,64 +140,83 @@ async function searchProducts(firstResult) {
 
 }
 
+/* ── Category helpers ── */
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-const st_product = document.getElementById("ofqGrid");
-function  updateProductView(productList) {
-    const product_container = document.getElementById("st-product-container");
-    product_container.innerHTML = "";
-    productList.forEach(product => {
-        let st_product_clone = st_product.cloneNode(true);
-        st_product_clone.querySelector("#st-product-a-1").href = "single-product.html?id=" + product.id;
-
-        const cardImg = st_product_clone.querySelector(".ofq-card-img");
-        cardImg.classList.remove("ofq-img-ph");
-        cardImg.style.animation = "none";
-        cardImg.style.background = "url('product-images/" + product.id + "/Front View.png') center/cover no-repeat";
-        st_product_clone.querySelector(".ofq-card-brand").innerHTML = product.brand.name;
-        st_product_clone.querySelector(".ofq-card-name").innerHTML = product.name;
-        st_product_clone.querySelector(".ofq-card-meta").innerHTML = product.model.name + " · " + product.category.name + " · " + product.color.name;
-        st_product_clone.querySelector(".ofq-card-price").innerHTML = "Rs. " + new Intl.NumberFormat("en-us", {minimumFractionDigits: 2}).format(product.price);
-//        st_product_clone.querySelector("#add-to-cart-main").addEventListener(
-//                "click", (e) => {
-//            addToCart(product.id, 1);
-//            e.preventDefault();
-//        })
-//                ;
-st_product_clone.querySelector("#st-product-a-2").href="single-product.html?id=" + product.id;
-        product_container.appendChild(st_product_clone);
-    });
+function getCategoryFromUrl() {
+    return new URLSearchParams(window.location.search).get("category") || "";
 }
 
+function selectCategoryOption(name) {
+    const wanted = name.trim().toLowerCase();
+    const input = [...document.querySelectorAll('#category-option input[name="category"]')]
+            .find(el => (el.dataset.name || "").trim().toLowerCase() === wanted);
+    if (input)
+        input.checked = true;
+    return Boolean(input);
+}
 
-async function addToCart(productID, qty) {
-    const response    =  await fetch("AddToCart?prId=" + productID + "&qty=" + qty);
-    if (response.ok) {
-        const json = await response.json();
-        if (json.status) {
-                showNotifySuccess(json.message);
-        } else {
-        }
+function setPageHeading(categoryName) {
+    const title = document.getElementById("pageTitle");
+    if (!title)
+        return;
+    if (categoryName) {
+        title.textContent = categoryName;
+        document.title = categoryName + " — Outfique";
     } else {
+        title.innerHTML = DEFAULT_PAGE_HEADING;
+        document.title = "Shop — Outfique";
     }
+}
+
+/* ── Rendering: every card uses the index.html "Season Picks" design ── */
+
+function updateProductView(productList, categoryName = "") {
+    const container = document.getElementById("st-product-container");
+    const countEl = document.getElementById("all-item-count");
+
+    const wanted = (categoryName || "").trim().toLowerCase();
+    const list = wanted
+            ? productList.filter(p => p.category && String(p.category.name).trim().toLowerCase() === wanted)
+            : productList;
+
+    if (countEl)
+        countEl.textContent = list.length;
+
+    if (list.length === 0) {
+        const label = categoryName ? escapeHTML(categoryName) : "";
+        container.innerHTML = `
+            <div class="ofq-empty">
+                <div class="ofq-empty-icon"><i class="fa-regular fa-gem"></i></div>
+                <h3 class="ofq-empty-title">No products found.</h3>
+                <p class="ofq-empty-text">${label
+                        ? `There are no ${label} pieces available right now. Check back soon.`
+                        : "Try refining your filters — the perfect piece may be one step away."}</p>
+            </div>`;
+        return;
     }
-    
 
+    container.innerHTML = `<div class="products-grid ofq-grid">${
+            list.map((product, i) => productCardHTML(product, (i % 8) * 0.06)).join("")
+    }</div>`;
 
+    if (typeof hookMagnetic === "function") hookMagnetic();
+    if (typeof hookCursorTargets === "function") hookCursorTargets();
+}
 
-
+/* ── Sidebar "Clear all" resets every filter and reloads the list ── */
+document.addEventListener("DOMContentLoaded", () => {
+    const clearBtn = document.querySelector(".ofq-clear-btn");
+    if (!clearBtn)
+        return;
+    clearBtn.addEventListener("click", () => {
+        document.querySelectorAll("#ofqSidebar input[type='radio']").forEach(el => el.checked = false);
+        document.querySelectorAll("#ofqSidebar .choosen, #ofqSidebar .ofq-chip--active, #ofqSidebar .ofq-swatch--active")
+                .forEach(el => el.classList.remove("choosen", "ofq-chip--active", "ofq-swatch--active"));
+        if (window.ofqResetPriceRange) window.ofqResetPriceRange();
+        setPageHeading("");
+        searchProducts(0);
+    });
+});
 
 function showNotify(message, type = "error") {
     let bar = document.getElementById("notifyBar");
