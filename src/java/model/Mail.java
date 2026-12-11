@@ -13,7 +13,7 @@ import javax.mail.internet.MimeMessage;
 public class Mail {
 
     private static final String APP_EMAIL = "amaannaleem2006@gmail.com";
-    private static final String APP_PASSWORD = "wpwv zgxo gixy tcwz";
+    private static final String APP_PASSWORD = "hwtuzhtmcxjgjscu";
 
     public static void sendMail(String email, String subject, String htmlContent) {
 
